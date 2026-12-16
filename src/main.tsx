@@ -1,5 +1,5 @@
 import { render } from "@solidjs/web";
-import { Home } from "./home";
+import { FloatingWhatsApp, Home } from "./home";
 import { spaces } from "./home-content";
 import {
   ContactPage, FaqsPage, MissingPage, PortfolioPage, ServicesPage, SpacePage, TestimonialsPage,
@@ -31,4 +31,9 @@ const title = spaceIndex >= 0 ? spaces[spaceIndex].title : titles[path];
 
 if (title) document.title = `${title} | NKB Shot Fifty`;
 
-render(() => spaceIndex >= 0 ? <SpacePage index={spaceIndex} /> : <Page />, root);
+render(() => (
+  <>
+    {spaceIndex >= 0 ? <SpacePage index={spaceIndex} /> : <Page />}
+    <FloatingWhatsApp />
+  </>
+), root);

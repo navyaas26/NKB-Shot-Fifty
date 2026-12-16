@@ -30,7 +30,7 @@ function Hero() {
   return (
     <header class="hero" id="home">
       <ResponsiveImage
-        class="hero-photo" desktop="c083dc31c912f70d.png" mobile="7486ed8acc5a83a2.png"
+        class="hero-photo" desktop="studio-pod-01.jpg" mobile="studio-pod-01.jpg"
         alt="The NKB Shot Fifty studio with two armchairs and photography lights" eager
       />
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -44,10 +44,15 @@ function Hero() {
       <h1 class="hero-logo">
         <ResponsiveImage desktop="640959670558d650.png" mobile="08d69ebfafadbe4d.png" alt="NKB Shot Fifty" eager />
       </h1>
-      <a class="hero-whatsapp" href={whatsapp} aria-label="Enquire on WhatsApp">
-        <ResponsiveImage desktop="d08bc49ec418d5c6.png" mobile="b619d55cd214d0ba.png" alt="" eager />
-      </a>
     </header>
+  );
+}
+
+export function FloatingWhatsApp() {
+  return (
+    <a class="hero-whatsapp" href={whatsapp} aria-label="Enquire on WhatsApp">
+      <ResponsiveImage desktop="d08bc49ec418d5c6.png" mobile="b619d55cd214d0ba.png" alt="" eager />
+    </a>
   );
 }
 

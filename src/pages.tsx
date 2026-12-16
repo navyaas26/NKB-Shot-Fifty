@@ -1,6 +1,6 @@
 import { createSignal, For, Show, type Element } from "solid-js";
 import { Accordion, asset, ResponsiveImage } from "./home";
-import { amenities, faqs, links, phone, services, spaces, whatsapp } from "./home-content";
+import { amenities, email, faqs, links, phone, services, spaces, whatsapp } from "./home-content";
 import { Menu, NavLink } from "./navigation";
 import "./pages.css";
 import "./spaces.css";
@@ -115,7 +115,7 @@ export function ContactPage() {
       </div>
       <div class="contact-details">
         <section><h2>WhatsApp</h2><a href={whatsapp}>{phone}</a></section>
-        <section><h2>Studio</h2><p>NKB Shot Fifty</p><p>A Content Creation &amp; Podcast Studio</p></section>
+        <section><h2>Studio</h2><p>NKB Shot Fifty</p><p>A Content Creation &amp; Podcast Studio</p><a class="contact-email" href={`mailto:${email}`}>{email}</a></section>
         <section><h2>Address</h2><address>HSR Layout, Sector 2,<br />Bengaluru – 560102</address></section>
       </div>
       <p class="contact-copyright">© 2026 NKB Shot Fifty</p>
@@ -280,34 +280,32 @@ const roomCopy = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed d
 const roomDetails: Record<string, {
   about: string;
   caption: [string, string];
-  mobilePhoto?: string;
-  detailPhoto: string;
+  gallery: string[];
 }> = {
   "pod-room": {
     about: "Conversations, brought into focus.",
     caption: ["Lights on.", "Let’s roll."],
-    detailPhoto: "pod-room-02.jpg",
+    gallery: ["studio-pod-02.jpg", "studio-pod-03.jpg"],
   },
   "shoot-lounge": {
     about: "A design-led open photo & video shoot area.",
     caption: ["Fit check.", "Frame it."],
-    mobilePhoto: "shoot-lounge-mobile.jpg",
-    detailPhoto: "shoot-lounge-02.jpg",
+    gallery: ["studio-lounge-02.jpg", "studio-lounge-03.jpg", "studio-lounge-04.jpg", "studio-lounge-05.jpg", "studio-lounge-06.jpg", "studio-lounge-07.jpg"],
   },
   "prep-room": {
     about: "Makeup, styling & changing room.",
     caption: ["Prep. Style.", "Shine."],
-    detailPhoto: "prep-room-02.jpg",
+    gallery: [],
   },
 };
 
 const looks = [
-  { name: "The Muse", mood: "Bold. Moody. Dramatic.", photo: "fluid-muse.jpg" },
-  { name: "The Blue Edit", mood: "Cool. Classic. Confident.", photo: "7fb4bf68e7411b38.png" },
-  { name: "Look 03", mood: "Checked backdrop", photo: "fluid-look-03.jpg" },
-  { name: "Look 04", mood: "Warm wood backdrop", photo: "fluid-look-04.jpg" },
-  { name: "Look 05", mood: "Green backdrop", photo: "fluid-look-05.jpg" },
-  { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: undefined },
+  { name: "The Muse", mood: "Bold. Moody. Dramatic.", photo: "studio-fluid-01.jpg" },
+  { name: "The Blue Edit", mood: "Cool. Classic. Confident.", photo: "studio-fluid-02.jpg" },
+  { name: "Look 03", mood: "Checked backdrop", photo: "studio-fluid-03.jpg" },
+  { name: "Look 04", mood: "Warm wood backdrop", photo: "studio-fluid-04.jpg" },
+  { name: "Look 05", mood: "Green backdrop", photo: "studio-fluid-05.jpg" },
+  { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: "studio-fluid-06.jpg" },
 ];
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
@@ -323,8 +321,8 @@ function IdealFor(props: { slug: string }) {
 
 function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof roomDetails)[string] }) {
   const slides = [
-    { photo: props.space.photo, mobile: props.details.mobilePhoto ?? props.space.photo, caption: props.details.caption },
-    { photo: props.details.detailPhoto, mobile: props.details.detailPhoto, caption: undefined },
+    { photo: props.space.photo, caption: props.details.caption },
+    ...props.details.gallery.map((photo) => ({ photo, caption: undefined })),
   ];
   const [selected, setSelected] = createSignal(0);
   const active = () => slides[selected()];
@@ -335,7 +333,7 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
   return (
     <section class="room-gallery" aria-label={`${props.space.title} photo gallery`}>
       <div
-        class="room-gallery-stage"
+        class={["room-gallery-stage", { "single-photo": slides.length === 1 }]}
         onTouchStart={(event) => {
           const touch = event.changedTouches.item(0);
           if (touch) touchStart = { x: touch.clientX, y: touch.clientY };
@@ -353,19 +351,21 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
       >
         <figure class={["room-gallery-image", { "is-detail": !active().caption }]}>
           <ResponsiveImage
-            desktop={active().photo} mobile={active().mobile}
+            desktop={active().photo} mobile={active().photo}
             alt={active().caption ? props.space.title : `${props.space.title} detail`} eager
           />
-          <span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span>
+          <Show when={slides.length > 1}><span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span></Show>
           <Show when={active().caption} keyed>
             {(caption) => <figcaption>{caption[0]}<br /><em>{caption[1]}</em></figcaption>}
           </Show>
         </figure>
-        <button class={["room-gallery-peek", { "is-detail": !next().caption }]} type="button" aria-label="Show next photo" onClick={() => move(1)}>
-          <ResponsiveImage desktop={next().photo} mobile={next().mobile} alt="" eager />
-        </button>
+        <Show when={slides.length > 1}>
+          <button class={["room-gallery-peek", { "is-detail": !next().caption }]} type="button" aria-label="Show next photo" onClick={() => move(1)}>
+            <ResponsiveImage desktop={next().photo} mobile={next().photo} alt="" eager />
+          </button>
+        </Show>
       </div>
-      <div class="room-gallery-controls">
+      <Show when={slides.length > 1}><div class="room-gallery-controls">
         <div class="gallery-progress" aria-label="Choose a photo">
           {slides.map((_, index) => (
             <button type="button" aria-label={`Photo ${index + 1}`}
@@ -376,7 +376,7 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
           <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>←</button>
           <button type="button" aria-label="Next photo" onClick={() => move(1)}>→</button>
         </div>
-      </div>
+      </div></Show>
     </section>
   );
 }

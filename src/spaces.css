@@ -49,6 +49,7 @@
   object-fit: cover;
 }
 .room-gallery-image.is-detail { background: #b0a296; }
+.room-gallery-stage.single-photo { grid-template-columns: 1fr; margin-inline-end: 0; }
 .room-gallery-image.is-detail img { object-fit: contain; }
 .room-gallery-peek img { object-position: left center; }
 .room-gallery-peek.is-detail img { object-position: center; }

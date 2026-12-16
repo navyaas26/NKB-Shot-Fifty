@@ -34,24 +34,24 @@ export const pillars = [
 ];
 
 export const spaces = [
-  { slug: "pod-room", title: "Pod Room", description: "The podcast room", photo: "98f5bc9ed8d2a63a.png" },
+  { slug: "pod-room", title: "Pod Room", description: "The podcast room", photo: "studio-pod-01.jpg" },
   {
     slug: "shoot-lounge",
     title: "Shoot Lounge",
     description: "Design-led open photo & video shoot area",
-    photo: "0502d02d8e18673d.png",
+    photo: "studio-lounge-01.jpg",
   },
   {
     slug: "fluid-canvas",
     title: "Fluid Canvas",
     description: "One space, six different moods",
-    photo: "7fb4bf68e7411b38.png",
+    photo: "studio-fluid-02.jpg",
   },
   {
     slug: "prep-room",
     title: "The Prep Room",
     description: "Makeup, styling & changing room",
-    photo: "04b393ee1cfb14e5.png",
+    photo: "studio-prep-01.jpg",
   },
 ];
 

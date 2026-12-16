@@ -27,7 +27,8 @@ export function Menu(props: { page?: boolean; links?: typeof links }) {
       <dialog class="mobile-menu" id="site-menu" aria-label="Main navigation" ref={menu}>
         <div class="menu-inner">
           <button class="menu-close" type="button" onClick={() => menu.close()}>
-            Close <span aria-hidden="true">×</span>
+            <span>Close</span>
+            <span class="menu-close-icon" aria-hidden="true" />
           </button>
           <p class="eyebrow">Menu</p>
           <nav aria-label="Main navigation">

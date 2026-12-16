@@ -85,6 +85,7 @@
 .contact-details section { padding-top: 34px; }
 .contact-details h2 { margin-bottom: 13px; color: var(--page-accent); font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .contact-details p:first-of-type, .contact-details a { font-size: clamp(20px, 2.08vw, 30px); }
+.contact-details .contact-email { overflow-wrap: anywhere; font-size: 16px; text-decoration: underline; }
 .contact-details address { font-size: clamp(18px, 1.7vw, 24px); font-style: normal; }
 .contact-copyright { margin-top: 40px; text-align: right; font-size: 13px; }
 .preview-badge {
@@ -102,7 +103,8 @@
 .editorial-note p { color: var(--page-accent); text-transform: uppercase; font-size: 12px; font-weight: 800; }
 .editorial-note h2 { margin: 15px 0 28px; font-size: clamp(24px, 2.28vw, 33px); line-height: 1.25; }
 .editorial-note span { font-size: 15px; opacity: .86; }
-.portfolio-filters { display: flex; gap: 15px; margin: 58px 0 55px; overflow-x: auto; scrollbar-width: thin; }
+.portfolio-filters { display: flex; gap: 15px; margin: 58px 0 55px; overflow-x: auto; scrollbar-width: none; }
+.portfolio-filters::-webkit-scrollbar { display: none; }
 .portfolio-filters button, .outline-button {
   flex: 0 0 auto;
   min-height: 52px;
@@ -189,7 +191,7 @@
   }
   .inner-page .mobile-menu::backdrop { background: #1e2e1d80; }
   .inner-page .menu-inner { padding: 24px; }
-  .inner-page .menu-close { display: block; margin: 0 0 32px auto; padding: 10px 17px; border-radius: 100vmax; background: #f5f4f1; color: #2a1d17; font-weight: 800; }
+  .inner-page .menu-close { margin: 0 0 32px auto; }
   .inner-page .menu-row { display: grid; grid-template-columns: 22px 1fr 20px; gap: 16px; align-items: center; min-height: 62px; border-top: 1px solid #f5f4f136; font-size: 26px; }
   .inner-page .menu-row span { color: #e3b79b; font-size: 13px; }
 }
@@ -217,10 +219,10 @@
   .service-directory .accordion, .faq-columns { display: block; }
   .faq-columns { padding-top: 0; }
   .faq-columns .accordion:first-child .accordion-item:last-child { border-bottom: 1px solid var(--page-rule); }
-  .faq-columns .accordion-item.is-open { background: #72452e url("/figma/42996524189516b6.svg") center / 100% 100% no-repeat; }
-  .page-accordion .accordion-item button, .faq-columns .accordion-item button { min-height: 75px; padding-inline: 0 12px; font-size: 20px; }
+  .faq-columns .accordion-item.is-open { background: #7d4b34; border-radius: 8px; }
+  .page-accordion .accordion-item button, .faq-columns .accordion-item button { min-height: 75px; padding-inline: 12px; font-size: 20px; }
   .page-accordion .accordion-item.is-open button { min-height: 79px; }
-  .page-accordion .accordion-answer { padding-left: 35px; }
+  .page-accordion .accordion-answer { padding-left: 47px; }
   .page-signoff { display: none; }
   .contact-page-lead { min-height: 0; padding-top: 6px; }
   .contact-page-lead .contact-arch { top: -28px; width: 31%; }
