@@ -1,5 +1,7 @@
+import { questionsById } from "./faq-content";
+
 export const whatsapp = "https://wa.me/918904752123";
-export const email = "nkbstudio@gmail.com";
+export const email = "team@nkbshotfifty.com";
 export const phone = "8904752123";
 
 export const links = [
@@ -70,14 +72,23 @@ export const amenities = [
   { title: "CCTV Surveillance", desktop: "9703c89ce6c00881.svg", mobile: "5afcca23ed899993.svg" },
 ];
 
-export type AccordionItem = { title: string; text?: string };
+export type AccordionItem = {
+  title: string;
+  id?: string;
+  answer?: readonly (string | readonly string[])[];
+};
 
 export const services: AccordionItem[] = [
   {
     title: "Personal Branding Shoots",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.",
+    answer: questionsById["where-can-founders-and-entrepreneurs-shoot-personal-branding-videos-in-bangalore"].answer,
   },
-  { title: "Video Podcasts" },
+  {
+    title: "Video Podcasts",
+    answer: questionsById["do-you-offer-end-to-end-podcast-production-and-video-editing-services"].answer.map(
+      (block, index) => index === 0 && typeof block === "string" ? block.replace(/^Yes\. /, "") : block,
+    ),
+  },
   { title: "Instagram Reels / YouTube Shorts" },
   { title: "Fashion & Editorial Shoots" },
   { title: "Product Shoots" },
@@ -93,14 +104,4 @@ export const services: AccordionItem[] = [
   { title: "Educational & Explainer Videos" },
   { title: "Influencer & Brand Collaborations" },
   { title: "Corporate Communication Videos" },
-];
-
-export const faqs: AccordionItem[] = [
-  {
-    title: "What can I shoot at NKB Shot Fifty?",
-    text: "Podcasts, fashion, editorial and product shoots, reels, brand videos, interviews, and small events like workshops and intimate gatherings.",
-  },
-  { title: "Can I bring my own crew and equipment?" },
-  { title: "What are the prices and packages?" },
-  { title: "What are the opening hours?" },
 ];

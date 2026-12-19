@@ -1,27 +1,13 @@
-import { createSignal, For, Show, type Element } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, Show, type Element } from "solid-js";
 import { Accordion, asset, ResponsiveImage } from "./home";
-import { amenities, email, faqs, links, phone, services, spaces, whatsapp } from "./home-content";
+import { email, links, phone, services, spaces, whatsapp } from "./home-content";
+import { faqCategories } from "./faq-content";
 import { Menu, NavLink } from "./navigation";
 import "./pages.css";
 import "./spaces.css";
 
 const serviceOrder = [0, 5, 1, 6, 7, 8, 2, 3, 9, 4, 10, 11, 12, 13, 14, 15, 16];
-const fullServices = serviceOrder.map((index) => index === 1
-  ? {
-      ...services[index],
-      text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    }
-  : { title: services[index].title });
-const fullFaqs = [
-  faqs[0],
-  faqs[1],
-  { title: "What facilities does the studio have?", text: amenities.map((item) => item.title).join(" · ") },
-  { title: "Is there a makeup and changing area?", text: "The Prep Room is the makeup, styling & changing room." },
-  { title: "Can I host workshops or small events?", text: "Workshops & intimate gatherings, intentionally designed." },
-  { title: "Where is the studio located?", text: "NKB Shot Fifty, HSR Layout, Sector 2, Bengaluru – 560102" },
-  faqs[2],
-  faqs[3],
-];
+const fullServices = serviceOrder.map((index) => services[index]);
 
 function Page(props: { theme: string; children: Element; space?: boolean }) {
   return (
@@ -81,17 +67,89 @@ export function ServicesPage() {
 }
 
 export function FaqsPage() {
+  const [query, setQuery] = createSignal("");
+  const [fragment, setFragment] = createSignal(window.location.hash.slice(1));
+  const groups = createMemo(() => {
+    const terms = query().trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return faqCategories;
+    return faqCategories.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        const copy = [item.title, ...item.answer.flat()].join(" ").toLowerCase();
+        return terms.every((term) => copy.includes(term));
+      }),
+    })).filter((group) => group.items.length);
+  });
+  const activeCategory = () => groups().find((group) =>
+    group.id === fragment() || group.items.some((item) => item.id === fragment())
+  )?.id ?? "";
+  let search!: HTMLInputElement;
+  let scrollFrame = 0;
+  const scrollToFragment = (id: string) => {
+    cancelAnimationFrame(scrollFrame);
+    if (id) scrollFrame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+  };
+  const syncFragment = () => {
+    const id = window.location.hash.slice(1);
+    if (id && !document.getElementById(id)) setQuery("");
+    setFragment(id);
+    scrollToFragment(id);
+  };
+  window.addEventListener("hashchange", syncFragment);
+  scrollToFragment(fragment());
+  onCleanup(() => {
+    window.removeEventListener("hashchange", syncFragment);
+    cancelAnimationFrame(scrollFrame);
+  });
+
   return (
     <Page theme="faqs-page">
       <Heading
-        eyebrow="FAQs" first="Questions," second="answered."
-        subtitle={<>Can’t find it here? <a href={whatsapp}>Ask us on WhatsApp.</a></>}
+        eyebrow="FAQs" first="Curious about something?" second="Let’s clear it up."
+        subtitle="From your first podcast to your next brand campaign, here’s what you need to know about shooting at NKB Shot Fifty."
       />
-      <div class="page-accordion faq-columns">
-        <Accordion id="faq-directory-first" items={fullFaqs.slice(0, 4)} start={0} />
-        <Accordion id="faq-directory-second" items={fullFaqs.slice(4)} start={4} initial={null} />
+      <div class="faq-search" role="search">
+        <input type="search" ref={search} aria-label="Search FAQs" placeholder="Search FAQs"
+          value={query()} onInput={(event) => setQuery(event.currentTarget.value)} />
+        <Show when={query()}>
+          <button type="button" onClick={() => { setQuery(""); search.focus(); }}>Clear</button>
+        </Show>
       </div>
-      <p class="page-signoff">NKB Shot Fifty · A Content Creation &amp; Podcast Studio</p>
+      <Show when={groups().length} fallback={
+        <p class="faq-empty" role="status">No matching FAQs. Try another keyword or <a href={whatsapp}>chat with us on WhatsApp</a>.</p>
+      }>
+        <div class="faq-directory">
+          <nav class="faq-category-links" aria-label="FAQ categories">
+            <For each={groups()}>
+              {(group) => <a href={`#${group.id}`} aria-current={activeCategory() === group.id ? "location" : undefined}>{group.title}</a>}
+            </For>
+          </nav>
+          <label class="faq-category-select">
+            <span>Jump to a category</span>
+            <select value={activeCategory()} onChange={(event) => {
+              const id = event.currentTarget.value;
+              if (id) window.location.hash = id;
+            }}>
+              <option value="">Choose a category</option>
+              <For each={groups()}>{(group) => <option value={group.id}>{group.title}</option>}</For>
+            </select>
+          </label>
+          <div class="faq-groups">
+            <For each={groups()}>
+              {(group) => (
+                <section id={group.id} aria-labelledby={`${group.id}-title`}>
+                  <h2 id={`${group.id}-title`}>{group.title}</h2>
+                  <Accordion id={group.id} items={group.items} initial={null} linkedQuestion={fragment()} />
+                </section>
+              )}
+            </For>
+          </div>
+        </div>
+      </Show>
+      <div class="faq-closing">
+        <h2>Still have a question?</h2>
+        <a class="light-button" href={whatsapp}>Chat on WhatsApp</a>
+      </div>
     </Page>
   );
 }

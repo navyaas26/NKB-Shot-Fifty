@@ -2,10 +2,11 @@
 
 import { createSignal, For, Show } from "solid-js";
 import {
-  amenities, email, faqs, links, phone, pillars, services, spaces, whatsapp,
+  amenities, email, links, phone, pillars, services, spaces, whatsapp,
   type AccordionItem,
 } from "./home-content";
 import { Menu, NavLink, secondaryLinks } from "./navigation";
+import { homeFaqs } from "./faq-content";
 
 export const asset = (file: string) => `${import.meta.env.BASE_URL}figma/${file}`;
 const mobile = "(max-width: 700px)";
@@ -62,23 +63,35 @@ export function Accordion(props: {
   initial?: number | null;
   start?: number;
   enquiry?: boolean;
+  linkedQuestion?: string;
 }) {
-  const [open, setOpen] = createSignal<number | null>(props.initial === undefined ? 0 : props.initial);
+  const [selection, setSelection] = createSignal<{ item?: AccordionItem; fragment?: string }>();
+  const open = () => {
+    const chosen = selection();
+    if (chosen && chosen.fragment === props.linkedQuestion) return chosen.item;
+    return props.linkedQuestion
+      ? props.items.find((item) => item.id === props.linkedQuestion)
+      : props.initial === null ? undefined : props.items[props.initial ?? 0];
+  };
 
   return (
     <div class="accordion">
       <For each={props.items}>
         {(item, index) => {
-          const panelId = () => `${props.id}-answer-${index()}`;
-          const triggerId = () => `${props.id}-question-${index()}`;
-          const expanded = () => open() === index();
+          const triggerId = () => props.linkedQuestion !== undefined && item.id
+            ? item.id
+            : `${props.id}-question-${index()}`;
+          const panelId = () => props.linkedQuestion !== undefined && item.id
+            ? `${item.id}-answer`
+            : `${props.id}-answer-${index()}`;
+          const expanded = () => open() === item;
 
           return (
             <div class={["accordion-item", { "is-open": expanded() }]}>
               <h3>
                 <button
                   type="button" id={triggerId()} aria-controls={panelId()} aria-expanded={expanded() ? "true" : "false"}
-                  onClick={() => setOpen(expanded() ? null : index())}
+                  onClick={() => setSelection({ item: expanded() ? undefined : item, fragment: props.linkedQuestion })}
                 >
                   <Show when={props.start !== undefined}>
                     <span class="accordion-number" aria-hidden="true">{number((props.start ?? 0) + index())}</span>
@@ -88,10 +101,22 @@ export function Accordion(props: {
                 </button>
               </h3>
               <div class="accordion-answer" id={panelId()} aria-labelledby={triggerId()} hidden={!expanded()}>
-                <Show when={item.text} fallback={<a href={whatsapp}>Ask us on WhatsApp</a>}>
-                  <p>{item.text}</p>
-                  <Show when={props.enquiry}><a href={whatsapp}>Enquire on WhatsApp →</a></Show>
+                <Show when={item.answer} fallback={<a href={whatsapp}>Ask us on WhatsApp</a>}>
+                  {(blocks) => (
+                    <div class="faq-answer">
+                      <For each={blocks()}>
+                        {(block) => typeof block === "string"
+                          ? <p>{block.split(/(team@nkbshotfifty\.com|\+91 89047 52123)/g).map((part) =>
+                              part === email ? <a href={`mailto:${email}`}>{part}</a>
+                              : part === "+91 89047 52123" ? <a href={`tel:+91${phone}`}>{part}</a>
+                              : part
+                            )}</p>
+                          : <ul>{block.map((line) => <li>{line}</li>)}</ul>}
+                      </For>
+                    </div>
+                  )}
                 </Show>
+                <Show when={props.enquiry && item.answer}><a class="accordion-enquiry" href={whatsapp}>Enquire on WhatsApp →</a></Show>
               </div>
             </div>
           );
@@ -233,7 +258,10 @@ export function Home() {
               <h2 id="faqs-title">Questions,<br />answered.</h2>
               <p class="subtitle">Can’t find it here? <a href={whatsapp}>Ask us on WhatsApp.</a></p>
             </div>
-            <div class="section-list"><Accordion id="faq" items={faqs} /></div>
+            <div class="section-list">
+              <Accordion id="faq" items={homeFaqs} />
+              <a class="light-button" href="/faqs">View all FAQs</a>
+            </div>
           </div>
         </section>
         <section class="contact band" id="contact" aria-labelledby="contact-title">

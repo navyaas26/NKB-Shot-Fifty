@@ -58,22 +58,76 @@
 .page-accordion .accordion-item button { min-height: 133px; gap: clamp(15px, 2.26vw, 32px); font-size: clamp(20px, 2vw, 28px); }
 .page-accordion .accordion-item.is-open button { min-height: 88px; }
 .page-accordion .accordion-answer { padding-left: clamp(54px, 6vw, 86px); }
-.page-accordion .accordion-answer p + a { display: inline-block; margin-top: 15px; color: var(--page-accent); }
+.page-accordion .accordion-enquiry { display: inline-block; margin-top: 15px; color: var(--page-accent); }
 .accordion-number { flex: 0 0 20px; color: var(--page-accent); font-size: 12px; font-weight: 800; }
 .service-directory { margin-top: 70px; }
 .service-directory .accordion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
 .service-directory .accordion-item.is-open { background: #f5f4f114 url("/figma/be905545c97edd97.svg") center / 100% 100% no-repeat; }
-.faq-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; padding-top: 34px; }
-.faq-columns .accordion-item.is-open { background: #72452e; }
-.faq-columns .accordion-item:last-child { border-bottom: none; }
-.faq-columns .accordion-item button { min-height: 153px; }
-.page-signoff {
-  margin-top: 56px;
-  padding-top: 16px;
-  border-top: 1px solid var(--page-rule);
-  font-size: 12px;
-  text-transform: uppercase;
+.faqs-page .page-subtitle { max-width: 63ch; }
+.faq-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 36px;
 }
+.faq-search input, .faq-category-select select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid var(--page-rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.faq-search button { padding: 10px 6px; text-decoration: underline; }
+.faq-directory {
+  display: grid;
+  grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 58px);
+  margin-top: 40px;
+}
+.faq-category-links {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 4px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+.faq-category-links a { padding: 9px 12px; border-radius: 6px; }
+.faq-category-links a[aria-current] { background: #72452e; font-weight: 800; }
+.faq-category-select { display: none; }
+.faq-groups section + section { margin-top: 38px; }
+.faq-groups section, .faq-groups button[id] { scroll-margin-top: 24px; }
+.faq-groups h2, .faq-closing h2 {
+  margin-bottom: 12px;
+  color: var(--paper);
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.2;
+}
+.faq-groups .accordion-item.is-open { border-radius: 8px; background: #72452e; }
+.faq-groups .accordion-item button, .faq-groups .accordion-item.is-open button {
+  min-height: 68px;
+  padding: 12px clamp(14px, 2vw, 28px);
+  font-size: clamp(17px, 1.6vw, 23px);
+}
+.faq-groups .accordion-answer { padding: 6px clamp(14px, 2vw, 28px) 22px; }
+.faq-empty { margin-top: 20px; }
+.faq-empty a { text-decoration: underline; }
+.faq-closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--page-rule);
+}
+.faq-closing h2, .faq-closing .light-button { margin: 0; }
 .contact-page { --page-bg: #f5f4f1; --page-fg: #3a5739; }
 .contact-page-lead { position: relative; isolation: isolate; min-height: 746px; padding-top: 60px; }
 .contact-page-lead .contact-arch { top: 30px; width: 36%; max-width: 464px; }
@@ -216,14 +270,14 @@
   .service-count span { font-size: 10px; }
   .page-accordion { margin-top: 23px; }
   .service-directory { margin-top: 40px; }
-  .service-directory .accordion, .faq-columns { display: block; }
-  .faq-columns { padding-top: 0; }
-  .faq-columns .accordion:first-child .accordion-item:last-child { border-bottom: 1px solid var(--page-rule); }
-  .faq-columns .accordion-item.is-open { background: #7d4b34; border-radius: 8px; }
-  .page-accordion .accordion-item button, .faq-columns .accordion-item button { min-height: 75px; padding-inline: 12px; font-size: 20px; }
+  .service-directory .accordion { display: block; }
+  .page-accordion .accordion-item button { min-height: 75px; padding-inline: 12px; font-size: 20px; }
   .page-accordion .accordion-item.is-open button { min-height: 79px; }
   .page-accordion .accordion-answer { padding-left: 47px; }
-  .page-signoff { display: none; }
+  .faq-search { margin-top: 24px; }
+  .faq-directory { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+  .faq-category-links { display: none; }
+  .faq-category-select { display: grid; gap: 6px; font-size: 14px; }
   .contact-page-lead { min-height: 0; padding-top: 6px; }
   .contact-page-lead .contact-arch { top: -28px; width: 31%; }
   .contact-page-lead .page-subtitle { margin-top: 22px; }

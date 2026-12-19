@@ -312,6 +312,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   line-height: 1.5;
 }
 .accordion-answer a { text-decoration: underline; text-underline-offset: 3px; }
+.faq-answer > * + * { margin-top: 0.85em; }
+.faq-answer ul { padding-inline-start: 1.4em; list-style: disc; }
+.faq-answer li + li { margin-top: 0.35em; }
 .faqs { min-height: min(50vw, 720px); }
 
 .contact { color: var(--green); min-height: min(52vw, 740px); }
