@@ -1,16 +1,20 @@
-/// <reference types="vite/client" />
-
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, For, onCleanup, Show } from "solid-js";
 import {
-  amenities, email, links, phone, pillars, services, spaces, whatsapp,
+  addressLines, amenities, asset, email, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
   type AccordionItem,
 } from "./home-content";
-import { Menu, NavLink, secondaryLinks } from "./navigation";
+import { NavLink, secondaryLinks, SiteHeader } from "./navigation";
 import { homeFaqs } from "./faq-content";
 
-export const asset = (file: string) => `${import.meta.env.BASE_URL}figma/${file}`;
 const mobile = "(max-width: 700px)";
 const number = (index: number) => String(index + 1).padStart(2, "0");
+const heroPhotos = [
+  { photo: "studio-pod-01.jpg", alt: "Pod Room with two armchairs and studio lights" },
+  { photo: "studio-lounge-01.jpg", alt: "Shoot Lounge with terracotta walls, seating, and green doors" },
+  { photo: "studio-fluid-02.jpg", alt: "Blue Fluid Canvas backdrop with an armchair and sculptural lamp" },
+  { photo: "studio-prep-01.jpg", alt: "The Prep Room with a lighted vanity and styling area" },
+  { photo: "studio-fluid-01.jpg", alt: "Burgundy Fluid Canvas backdrop with a lounge chair and tropical greenery" },
+];
 
 export function ResponsiveImage(props: {
   desktop: string;
@@ -28,24 +32,49 @@ export function ResponsiveImage(props: {
 }
 
 function Hero() {
+  const [slide, setSlide] = createSignal(0);
+  const [playing, setPlaying] = createSignal(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const move = (step: number) => setSlide((index) => (index + step + heroPhotos.length) % heroPhotos.length);
+  const timer = window.setInterval(() => {
+    if (playing() && !document.hidden) move(1);
+  }, 5000);
+  onCleanup(() => window.clearInterval(timer));
+
   return (
-    <header class="hero" id="home">
-      <ResponsiveImage
-        class="hero-photo" desktop="studio-pod-01.jpg" mobile="studio-pod-01.jpg"
-        alt="The NKB Shot Fifty studio with two armchairs and photography lights" eager
-      />
-      <nav class="desktop-nav" aria-label="Main navigation">
-        {links.map((link) => <NavLink link={link} />)}
-      </nav>
-      <Menu />
-      <p class="hero-intro">
-        Not your usual studio. <span>NKB Shot Fifty</span> is a design-led content space
-        built for stories, shoots and everything in between
-      </p>
-      <h1 class="hero-logo">
-        <ResponsiveImage desktop="640959670558d650.png" mobile="08d69ebfafadbe4d.png" alt="NKB Shot Fifty" eager />
-      </h1>
-    </header>
+    <div class="hero" id="home">
+      <SiteHeader />
+      <section class="hero-gallery" aria-label="Studio photo carousel">
+        <h1 class="sr-only">NKB Shot Fifty</h1>
+        <div class="hero-gallery-photos" aria-live={playing() ? "off" : "polite"}>
+          <For each={heroPhotos}>
+            {(image, index) => <img class={["hero-photo", { "is-current": slide() === index() }]}
+              src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
+              loading={index() === 0 ? "eager" : "lazy"} />}
+          </For>
+        </div>
+        <div class="hero-gallery-controls">
+          <button type="button" aria-label="Previous studio photo" onClick={() => { setPlaying(false); move(-1); }}>←</button>
+          <button type="button" aria-label={playing() ? "Pause studio carousel" : "Play studio carousel"} onClick={() => setPlaying(!playing())}>
+            <span aria-hidden="true">{playing() ? "Ⅱ" : "▶"}</span>
+          </button>
+          <button type="button" aria-label="Next studio photo" onClick={() => { setPlaying(false); move(1); }}>→</button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function StudioAddress() {
+  return (
+    <>
+      <address class="studio-address">
+        <a class="studio-address-link" href={studioMap}>
+          <span>NKB Shot Fifty</span>
+          {addressLines.map((line) => <span>{line}</span>)}
+        </a>
+      </address>
+      <a class="studio-directions" href={studioDirections}><span class="location-pin" aria-hidden="true" />Get Directions</a>
+    </>
   );
 }
 
@@ -165,7 +194,7 @@ function Footer() {
           </div>
           <div>
             <h2>Address</h2>
-            <address>NKB Shot Fifty<br />HSR Layout, Sector 2,<br />Bengaluru - 560102</address>
+            <StudioAddress />
           </div>
           <nav aria-label="Footer navigation">
             <h2>Navigation</h2>
@@ -179,6 +208,7 @@ function Footer() {
         </div>
         <div class="footer-bottom">
           <small>© 2026 NKB Shot Fifty</small>
+          <a href="/studio-policy">Studio Policy</a>
           <a href="#home">Back to top</a>
         </div>
       </div>
@@ -221,14 +251,13 @@ export function Home() {
             <h2 id="spaces-title">Come on in.<br /><em>We’ll show you around.</em></h2>
             <p class="subtitle">A little something for every creative mood.</p>
             <ul class="space-grid">
-              {spaces.map((space, index) => (
+              {spaces.map((space) => (
                 <li class="space-card">
                   <a href={`/spaces/${space.slug}`}>
                     <img class="space-photo" src={asset(space.photo)} alt="" loading="lazy" />
                     <div class="space-description">
-                      <span class="item-number">{number(index)}</span>
                       <h3>{space.title}</h3>
-                      <p>{space.description}</p>
+                      <p>{space.summary}</p>
                     </div>
                   </a>
                 </li>

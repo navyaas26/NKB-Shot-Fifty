@@ -489,7 +489,7 @@ export const faqCategories: readonly FaqCategory[] = [
   },
 ];
 
-export const questionsById = Object.fromEntries(
+const questionsById = Object.fromEntries(
   faqCategories.flatMap((category) => category.items.map((item) => [item.id, item] as const)),
 );
 

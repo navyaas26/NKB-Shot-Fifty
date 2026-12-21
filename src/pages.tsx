@@ -1,35 +1,17 @@
 import { createMemo, createSignal, For, onCleanup, Show, type Element } from "solid-js";
-import { Accordion, asset, ResponsiveImage } from "./home";
-import { email, links, phone, services, spaces, whatsapp } from "./home-content";
+import { Accordion, ResponsiveImage, StudioAddress } from "./home";
+import { asset, email, phone, services, spaces, whatsapp } from "./home-content";
 import { faqCategories } from "./faq-content";
-import { Menu, NavLink } from "./navigation";
+import { SiteHeader } from "./navigation";
+import { policyClosing, policyIntro, policySections } from "./studio-policy";
 import "./pages.css";
 import "./spaces.css";
-
-const serviceOrder = [0, 5, 1, 6, 7, 8, 2, 3, 9, 4, 10, 11, 12, 13, 14, 15, 16];
-const fullServices = serviceOrder.map((index) => services[index]);
 
 function Page(props: { theme: string; children: Element; space?: boolean }) {
   return (
     <div class={`inner-page ${props.theme}`} id="page-top">
       <a class="skip-link" href="#page-main">Skip to content</a>
-      <header class={["sub-header", "page-wrap", { "space-header": props.space }]}>
-        <a class="back-link" href={props.space || props.theme === "fluid-page" ? "/#spaces" : "/"} aria-label={props.space || props.theme === "fluid-page" ? "Back to spaces" : "Back to Home"}>
-          <img
-            src={asset(props.theme === "faqs-page" ? "e6e26bbeabcff056.svg" : "8522fe5fb50a6ef1.svg")}
-            alt=""
-          />
-        </a>
-        <Show when={props.theme === "space-page pod-room-page"}>
-          <a class="pod-room-brand" href="/">
-            <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty home" />
-          </a>
-        </Show>
-        <Show when={props.space}>
-          <nav aria-label="Main navigation">{links.map((link) => <NavLink link={link} />)}</nav>
-        </Show>
-        <Menu page links={links} />
-      </header>
+      <SiteHeader backToSpaces={props.space} />
       <main class="page-wrap" id="page-main">{props.children}</main>
     </div>
   );
@@ -62,10 +44,10 @@ export function ServicesPage() {
     <Page theme="services-page">
       <div class="page-lead">
         <Heading eyebrow="Services" first="So, what can" second="you create here?" subtitle="Think it. Shoot it." />
-        <p class="service-count"><strong>{fullServices.length}</strong><span>Services</span></p>
+        <p class="service-count"><strong>{services.length}</strong><span>Services</span></p>
       </div>
       <div class="page-accordion service-directory">
-        <Accordion id="service-directory" items={fullServices} start={0} initial={2} enquiry />
+        <Accordion id="service-directory" items={services} start={0} enquiry />
       </div>
     </Page>
   );
@@ -179,9 +161,38 @@ export function ContactPage() {
       <div class="contact-details">
         <section><h2>WhatsApp</h2><a href={whatsapp}>{phone}</a></section>
         <section><h2>Studio</h2><p>NKB Shot Fifty</p><p>A Content Creation &amp; Podcast Studio</p><a class="contact-email" href={`mailto:${email}`}>{email}</a></section>
-        <section><h2>Address</h2><address>HSR Layout, Sector 2,<br />Bengaluru – 560102</address></section>
+        <section><h2>Address</h2><StudioAddress /></section>
       </div>
-      <p class="contact-copyright">© 2026 NKB Shot Fifty</p>
+      <p class="contact-copyright"><a href="/studio-policy">Studio Policy</a> · © 2026 NKB Shot Fifty</p>
+    </Page>
+  );
+}
+
+export function StudioPolicyPage() {
+  return (
+    <Page theme="policy-page">
+      <Heading eyebrow="NKB Shot Fifty" first="Studio Policy & Terms of Use" subtitle={policyIntro} />
+      <div class="policy-copy">
+        <For each={policySections}>
+          {(section) => (
+            <section>
+              <h2>{section.title}</h2>
+              <Show when={section.intro}><p>{section.intro}</p></Show>
+              <ul>
+                <For each={section.items}>
+                  {(item) => (
+                    <li>
+                      {item.text}
+                      <Show when={item.conditions}>{(conditions) => <ul>{conditions().map((line) => <li>{line}</li>)}</ul>}</Show>
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </section>
+          )}
+        </For>
+        <p>{policyClosing}</p>
+      </div>
     </Page>
   );
 }
@@ -227,7 +238,7 @@ export function PortfolioPage() {
     <Page theme="portfolio-page">
       <div class="page-lead">
         <div>
-          <Heading eyebrow="Portfolio" first="Selected work," second="shot here." subtitle="Portfolio coming soon. Layout preview." />
+          <Heading eyebrow="Shot Here" first="Selected work," second="shot here." subtitle="Portfolio coming soon. Layout preview." />
           <p class="preview-badge">Sample layout · Placeholder content</p>
         </div>
         <aside class="editorial-note">
@@ -287,7 +298,7 @@ export function TestimonialsPage() {
     <Page theme="testimonials-page">
       <div class="page-lead">
         <div>
-          <Heading eyebrow="Testimonials" first="Kind words," second="on camera." subtitle="Video testimonials and reviews, coming soon." />
+          <Heading eyebrow="Studio Love" first="Kind words," second="on camera." subtitle="They came. They shot. Here's what they had to say." />
           <p class="preview-badge">Sample layout · Placeholder content</p>
         </div>
         <aside class="editorial-note">
@@ -322,7 +333,7 @@ export function TestimonialsPage() {
           {[0, 1].map(() => (
             <figure>
               <span aria-hidden="true">“</span>
-              <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</blockquote>
+              <blockquote>Client review to be added.</blockquote>
               <figcaption><strong>A</strong><div>Client name<small>Role · Company</small></div></figcaption>
             </figure>
           ))}
@@ -338,43 +349,40 @@ const uses: Record<string, string[]> = {
   "prep-room": ["Makeup", "Styling", "Changing"],
 };
 
-const roomCopy = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
 const roomDetails: Record<string, {
   about: string;
-  caption: [string, string];
+  description: readonly string[];
   gallery: string[];
 }> = {
   "pod-room": {
     about: "Conversations, brought into focus.",
-    caption: ["Lights on.", "Let’s roll."],
+    description: [
+      "Some conversations deserve a better setting.",
+      "Step into our design-led, acoustically treated podcast studio, featuring multiple backdrops, premium furniture, curated props and flexible seating arrangements.",
+      "Whether you're recording your first podcast, interviewing an industry leader or building your personal brand, there's a setup for every kind of conversation.",
+      "Bring your own crew or let our production team take care of the cameras, lighting and sound.",
+    ],
     gallery: ["studio-pod-02.jpg", "studio-pod-03.jpg"],
   },
   "shoot-lounge": {
     about: "A design-led open photo & video shoot area.",
-    caption: ["Fit check.", "Frame it."],
+    description: ["The open floor, terracotta walls and built-in seating give you different angles for lookbooks, brand photography and video shoots."],
     gallery: ["studio-lounge-02.jpg", "studio-lounge-03.jpg", "studio-lounge-04.jpg", "studio-lounge-05.jpg", "studio-lounge-06.jpg", "studio-lounge-07.jpg"],
   },
   "prep-room": {
     about: "Makeup, styling & changing room.",
-    caption: ["Prep. Style.", "Shine."],
+    description: ["Use the illuminated vanity for makeup and styling, with a dedicated changing area for outfit changes between takes."],
     gallery: [],
   },
 };
 
 const looks = [
-  { name: "The Muse", mood: "Bold. Moody. Dramatic.", photo: "studio-fluid-01.jpg" },
-  { name: "The Blue Edit", mood: "Cool. Classic. Confident.", photo: "studio-fluid-02.jpg" },
-  { name: "Look 03", mood: "Checked backdrop", photo: "studio-fluid-03.jpg" },
-  { name: "Look 04", mood: "Warm wood backdrop", photo: "studio-fluid-04.jpg" },
-  { name: "Look 05", mood: "Green backdrop", photo: "studio-fluid-05.jpg" },
-  { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: "studio-fluid-06.jpg" },
-];
-
-const podRoomCopy = [
-  "Some conversations deserve a better setting.",
-  "Step into our design-led, acoustically treated podcast studio, featuring multiple backdrops, premium furniture, curated props and flexible seating arrangements.",
-  "Whether you're recording your first podcast, interviewing an industry leader or building your personal brand, there's a setup for every kind of conversation.",
-  "Bring your own crew or let our production team take care of the cameras, lighting and sound.",
+  { name: "The Muse", mood: "Bold. Moody. Dramatic.", photo: "studio-fluid-01.jpg", description: "A deep burgundy backdrop pairs with tropical foliage and warm lighting for expressive portraits and brand films." },
+  { name: "The Blue Edit", mood: "Cool. Classic. Confident.", photo: "studio-fluid-02.jpg", description: "Blue panelling, rich upholstery and a sculptural lamp make a polished setting for interviews and personal branding." },
+  { name: "Look 03", mood: "Checked backdrop", photo: "studio-fluid-03.jpg", description: "A checked backdrop and a neutral armchair give this set a softer feel for portraits and lifestyle photography." },
+  { name: "Look 04", mood: "Warm wood backdrop", photo: "studio-fluid-04.jpg", description: "Wood tones and warm lighting give this look a relaxed setting for conversations, portraits and product shoots." },
+  { name: "Look 05", mood: "Green backdrop", photo: "studio-fluid-05.jpg", description: "A soft green wall with colourful styling creates a fresh background for product shoots, reels and portraits." },
+  { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: "studio-fluid-06.jpg", description: "Arrange the rolling dividers and pair them with studio furniture and props to suit your shoot." },
 ];
 
 const podRoomSections = [
@@ -438,10 +446,7 @@ function IdealFor(props: { slug: string }) {
 }
 
 function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof roomDetails)[string] }) {
-  const slides = [
-    { photo: props.space.photo, caption: props.details.caption },
-    ...props.details.gallery.map((photo) => ({ photo, caption: undefined })),
-  ];
+  const slides = [props.space.photo, ...props.details.gallery];
   const [selected, setSelected] = createSignal(0);
   const active = () => slides[selected()];
   const next = () => slides[(selected() + 1) % slides.length];
@@ -467,23 +472,20 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
           touchStart = undefined;
         }}
       >
-        <figure class={["room-gallery-image", { "is-detail": !active().caption }]}>
+        <figure class={["room-gallery-image", { "is-detail": selected() > 0 }]}>
           <ResponsiveImage
-            desktop={active().photo} mobile={active().photo}
-            alt={active().caption ? props.space.title : `${props.space.title} detail`} eager
+            desktop={active()} mobile={active()}
+            alt={`${props.space.title} view ${selected() + 1}`} eager
           />
-          <Show when={slides.length > 1}><span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span></Show>
-          <Show when={props.space.slug === "pod-room" ? undefined : active().caption} keyed>
-            {(caption) => <figcaption>{caption[0]}<br /><em>{caption[1]}</em></figcaption>}
-          </Show>
         </figure>
         <Show when={slides.length > 1}>
-          <button class={["room-gallery-peek", { "is-detail": !next().caption }]} type="button" aria-label="Show next photo" onClick={() => move(1)}>
-            <ResponsiveImage desktop={next().photo} mobile={next().photo} alt="" eager />
+          <button class={["room-gallery-peek", { "is-detail": selected() < slides.length - 1 }]} type="button" aria-label="Show next photo" onClick={() => move(1)}>
+            <ResponsiveImage desktop={next()} mobile={next()} alt="" eager />
           </button>
         </Show>
       </div>
       <Show when={slides.length > 1}><div class="room-gallery-controls">
+        <span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span>
         <div class="gallery-progress" aria-label="Choose a photo">
           {slides.map((_, index) => (
             <button type="button" aria-label={`Photo ${index + 1}`}
@@ -504,24 +506,18 @@ function FluidCanvas(props: { eyebrow: string }) {
   const look = () => looks[selected()];
   const counter = () => twoDigits(selected() + 1);
   return (
-    <Page theme="fluid-page">
+    <Page theme="fluid-page" space>
       <div class="fluid-lead">
         <div>
           <Heading
             eyebrow={props.eyebrow} first="Fluid Canvas"
             subtitle={<>One space, six different moods.<br />Slide them, stack them, shoot them.</>}
           />
-          <div class="current-look">
-            <p class="eyebrow">Current look</p><h2>{counter()} — {look().name}</h2><p>{look().mood}</p>
-          </div>
           <IdealFor slug="fluid-canvas" />
         </div>
-        <figure class={["fluid-image", { "fluid-placeholder": !look().photo }]} id="fluid-image">
-          <Show when={look().photo} keyed fallback={<span class="custom-look-symbol" aria-hidden="true">+</span>}>
-            {(photo) => <img src={asset(photo)} alt={look().name} />}
-          </Show>
-          <span class="gallery-count">{counter()} / {twoDigits(looks.length)}</span>
-          <figcaption aria-live="polite"><strong>{look().name}</strong><em>{look().mood}</em></figcaption>
+        <figure class="fluid-image" id="fluid-image">
+          <img src={asset(look().photo)} alt={look().name} />
+          <figcaption aria-live="polite"><strong>{look().name}</strong><span class="gallery-count">{counter()} / {twoDigits(looks.length)}</span></figcaption>
         </figure>
       </div>
       <section class="fluid-selector" aria-labelledby="looks-title">
@@ -531,12 +527,12 @@ function FluidCanvas(props: { eyebrow: string }) {
         <div class="fluid-thumbnails">
           {looks.map((item, index) => (
             <button
-              type="button" class={["fluid-thumbnail", { "custom-look": !item.photo }]}
+              type="button" class="fluid-thumbnail"
               aria-label={`Look ${index + 1} — ${item.name}`}
               aria-pressed={selected() === index ? "true" : "false"}
               aria-controls="fluid-image fluid-description" onClick={() => setSelected(index)}
             >
-              {item.photo ? <img src={asset(item.photo)} alt="" /> : <span aria-hidden="true">+</span>}
+              <img src={asset(item.photo)} alt="" />
               <strong>{twoDigits(index + 1)}</strong>
             </button>
           ))}
@@ -545,7 +541,7 @@ function FluidCanvas(props: { eyebrow: string }) {
       <section class="fluid-details" id="fluid-description">
         <div>
           <p class="eyebrow">About this look</p><h2>{look().mood}</h2>
-          <p class="details-copy">{selected() === 0 ? "A flexible backdrop for expressive, story-led visual production." : roomCopy}</p>
+          <p class="details-copy">{look().description}</p>
         </div>
         <div>
           <div class="fluid-mobile-ideal"><IdealFor slug="fluid-canvas" /></div>
@@ -569,19 +565,13 @@ export function SpacePage(props: { index: number }) {
   const isPodRoom = space.slug === "pod-room";
   return (
     <Page theme={isPodRoom ? "space-page pod-room-page" : "space-page"} space>
-      <Heading eyebrow={eyebrow} first={space.title} subtitle={isPodRoom ? "An acoustically treated video podcast studio in HSR Layout, Bengaluru." : space.description} />
+      <Heading eyebrow={eyebrow} first={space.title} subtitle={space.description} />
       <RoomGallery space={space} details={details} />
       <section class="room-details">
         <div><p class="eyebrow">About this space</p><h2>{details.about}</h2></div>
         <div>
-          <Show when={isPodRoom} fallback={
-            <>
-              <p class="details-copy">{roomCopy}</p>
-              <IdealFor slug={space.slug} />
-              <dl class="room-specs"><div><dt>Size</dt><dd>XYZ</dd></div><div><dt>Capacity</dt><dd>XYZ</dd></div></dl>
-            </>
-          }>
-            <div class="details-copy">{podRoomCopy.map((paragraph) => <p>{paragraph}</p>)}</div>
+          <div class="details-copy">{details.description.map((paragraph) => <p>{paragraph}</p>)}</div>
+          <Show when={isPodRoom} fallback={<IdealFor slug={space.slug} />}>
             <div class="pod-room-features">
               <For each={podRoomSections}>{(section) => <PodRoomFeatureGroup section={section} />}</For>
             </div>

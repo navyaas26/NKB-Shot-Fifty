@@ -1,4 +1,4 @@
-import { links } from "./home-content";
+import { asset, links } from "./home-content";
 
 export const secondaryLinks = links.filter((link) => link.label !== "Spaces");
 
@@ -12,14 +12,30 @@ export function NavLink(props: { link: (typeof links)[number]; close?: () => voi
   );
 }
 
-export function Menu(props: { page?: boolean; links?: typeof links }) {
+export function SiteHeader(props: { backToSpaces?: boolean }) {
+  return (
+    <header class="site-header">
+      <div class="site-header-inner">
+        {props.backToSpaces && <a class="site-header-back" href="/#spaces" aria-label="Back to spaces">←</a>}
+        <a class="site-brand" href="/">
+          <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty home" />
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          {links.map((link) => <NavLink link={link} />)}
+        </nav>
+        <Menu />
+      </div>
+    </header>
+  );
+}
+
+function Menu() {
   let menu!: HTMLDialogElement;
-  const items = () => props.links ?? secondaryLinks;
 
   return (
     <>
       <button
-        class={props.page ? "page-menu-toggle" : "menu-toggle"} type="button"
+        class="menu-toggle" type="button"
         aria-haspopup="dialog" aria-controls="site-menu" onClick={() => menu.showModal()}
       >
         Menu <span class="hamburger" aria-hidden="true" />
@@ -32,9 +48,8 @@ export function Menu(props: { page?: boolean; links?: typeof links }) {
           </button>
           <p class="eyebrow">Menu</p>
           <nav aria-label="Main navigation">
-            {items().map((link, index) => (
+            {links.map((link) => (
               <div class={["menu-row", { "current-row": window.location.pathname === link.target }]}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <NavLink link={link} close={() => menu.close()} />
                 <span aria-hidden="true">{window.location.pathname === link.target ? "●" : "→"}</span>
               </div>
