@@ -16,6 +16,7 @@ export const links = [
   { label: "Shot Here", target: "/portfolio" },
   { label: "Studio Love", target: "/testimonials" },
   { label: "FAQs", target: "/faqs" },
+  { label: "Studio Policy", target: "/studio-policy" },
   { label: "Contact", target: "/contact" },
 ];
 

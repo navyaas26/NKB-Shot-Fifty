@@ -1,6 +1,6 @@
 import { asset, links } from "./home-content";
 
-export const secondaryLinks = links.filter((link) => link.label !== "Spaces");
+export const secondaryLinks = links.filter((link) => link.target !== "/#spaces" && link.target !== "/studio-policy");
 
 export function NavLink(props: { link: (typeof links)[number]; close?: () => void }) {
   const active = () => window.location.pathname === props.link.target
