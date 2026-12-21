@@ -33,11 +33,12 @@ export function ResponsiveImage(props: {
 
 function Hero() {
   const [slide, setSlide] = createSignal(0);
-  const [playing, setPlaying] = createSignal(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const move = (step: number) => setSlide((index) => (index + step + heroPhotos.length) % heroPhotos.length);
+  const [manual, setManual] = createSignal(false);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const advance = () => setSlide((index) => (index + 1) % heroPhotos.length);
   const timer = window.setInterval(() => {
-    if (playing() && !document.hidden) move(1);
-  }, 5000);
+    if (!manual() && !document.hidden && !reducedMotion.matches) advance();
+  }, 3000);
   onCleanup(() => window.clearInterval(timer));
 
   return (
@@ -45,20 +46,17 @@ function Hero() {
       <SiteHeader />
       <section class="hero-gallery" aria-label="Studio photo carousel">
         <h1 class="sr-only">NKB Shot Fifty</h1>
-        <div class="hero-gallery-photos" aria-live={playing() ? "off" : "polite"}>
-          <For each={heroPhotos}>
-            {(image, index) => <img class={["hero-photo", { "is-current": slide() === index() }]}
-              src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
-              loading={index() === 0 ? "eager" : "lazy"} />}
-          </For>
-        </div>
-        <div class="hero-gallery-controls">
-          <button type="button" aria-label="Previous studio photo" onClick={() => { setPlaying(false); move(-1); }}>←</button>
-          <button type="button" aria-label={playing() ? "Pause studio carousel" : "Play studio carousel"} onClick={() => setPlaying(!playing())}>
-            <span aria-hidden="true">{playing() ? "Ⅱ" : "▶"}</span>
-          </button>
-          <button type="button" aria-label="Next studio photo" onClick={() => { setPlaying(false); move(1); }}>→</button>
-        </div>
+        <For each={heroPhotos}>
+          {(image, index) => <img class={["hero-photo", { "is-current": slide() === index() }]}
+            src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
+            loading={index() === 0 ? "eager" : "lazy"} />}
+        </For>
+        <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
+          aria-description="Activating the photo stops automatic rotation."
+          onClick={() => { setManual(true); advance(); }} />
+        <p class="sr-only" role="status">
+          {manual() ? `Photo ${slide() + 1} of ${heroPhotos.length}. ${heroPhotos[slide()].alt}` : ""}
+        </p>
       </section>
     </div>
   );

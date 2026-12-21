@@ -11,7 +11,7 @@ function Page(props: { theme: string; children: Element; space?: boolean }) {
   return (
     <div class={`inner-page ${props.theme}`} id="page-top">
       <a class="skip-link" href="#page-main">Skip to content</a>
-      <SiteHeader backToSpaces={props.space} />
+      <SiteHeader backTo={props.space ? "/#spaces" : "/"} />
       <main class="page-wrap" id="page-main">{props.children}</main>
     </div>
   );

@@ -12,11 +12,14 @@ export function NavLink(props: { link: (typeof links)[number]; close?: () => voi
   );
 }
 
-export function SiteHeader(props: { backToSpaces?: boolean }) {
+export function SiteHeader(props: { backTo?: "/" | "/#spaces" }) {
   return (
     <header class="site-header">
       <div class="site-header-inner">
-        {props.backToSpaces && <a class="site-header-back" href="/#spaces" aria-label="Back to spaces">←</a>}
+        {props.backTo && (
+          <a class="site-header-back" href={props.backTo}
+            aria-label={props.backTo === "/#spaces" ? "Back to spaces" : "Back to Home"}>←</a>
+        )}
         <a class="site-brand" href="/">
           <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty home" />
         </a>
