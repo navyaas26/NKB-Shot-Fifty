@@ -20,6 +20,11 @@ function Page(props: { theme: string; children: Element; space?: boolean }) {
             alt=""
           />
         </a>
+        <Show when={props.theme === "space-page pod-room-page"}>
+          <a class="pod-room-brand" href="/">
+            <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty home" />
+          </a>
+        </Show>
         <Show when={props.space}>
           <nav aria-label="Main navigation">{links.map((link) => <NavLink link={link} />)}</nav>
         </Show>
@@ -328,7 +333,6 @@ export function TestimonialsPage() {
 }
 
 const uses: Record<string, string[]> = {
-  "pod-room": ["Video podcasts", "Interviews & talk shows"],
   "shoot-lounge": ["Photo & video shoots", "Lookbooks", "Workshops"],
   "fluid-canvas": ["Modular backdrops", "Slide · Stack · Shoot"],
   "prep-room": ["Makeup", "Styling", "Changing"],
@@ -365,6 +369,62 @@ const looks = [
   { name: "Look 05", mood: "Green backdrop", photo: "studio-fluid-05.jpg" },
   { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: "studio-fluid-06.jpg" },
 ];
+
+const podRoomCopy = [
+  "Some conversations deserve a better setting.",
+  "Step into our design-led, acoustically treated podcast studio, featuring multiple backdrops, premium furniture, curated props and flexible seating arrangements.",
+  "Whether you're recording your first podcast, interviewing an industry leader or building your personal brand, there's a setup for every kind of conversation.",
+  "Bring your own crew or let our production team take care of the cameras, lighting and sound.",
+];
+
+const podRoomSections = [
+  {
+    id: "pod-room-ideal-for",
+    title: "Ideal for",
+    items: [
+      "Video Podcasts", "Interviews & Talk Shows", "Founder & Leadership Videos", "Personal Branding Content",
+      "Talking Head Videos", "UGC & Meta Ads", "Educational & Explainer Videos", "Customer Testimonials",
+    ],
+  },
+  {
+    id: "pod-room-amenities",
+    title: "Inside the Pod Room",
+    items: [
+      "Air conditioning", "Acoustically treated interiors", "High-speed Wi-Fi",
+      "Multiple modular backdrops", "Premium furniture and curated props",
+      "Flexible seating arrangements", "TV screen for brand integration", "Meeting and office-style desk setup",
+      "Power backup",
+    ],
+  },
+  {
+    id: "pod-room-production",
+    title: "Production Support Available",
+    items: [
+      "Studio lighting", "Multi-camera setups", "Professional cameras and lenses", "Professional podcast microphones",
+      "Teleprompter", "Trained videographers", "Podcast host", "Video editing and post-production",
+    ],
+    note: "Production equipment and services are available at an additional cost, unless included in your package.",
+  },
+];
+
+function PodRoomFeatureGroup(props: { section: (typeof podRoomSections)[number] }) {
+  const [expanded, setExpanded] = createSignal(false);
+  const { id, title, items, note } = props.section;
+
+  return (
+    <section class="pod-room-feature">
+      <h3>
+        <button type="button" aria-controls={id} aria-expanded={expanded() ? "true" : "false"}
+          onClick={() => setExpanded(!expanded())}>{title}</button>
+      </h3>
+      <ul class="pod-room-pills">{items.slice(0, 3).map((item) => <li>{item}</li>)}</ul>
+      <div class="pod-room-feature-extra" id={id} hidden={!expanded()}>
+        <ul class="pod-room-pills">{items.slice(3).map((item) => <li>{item}</li>)}</ul>
+        <Show when={note}><p>{note}</p></Show>
+      </div>
+    </section>
+  );
+}
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
 
@@ -413,7 +473,7 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
             alt={active().caption ? props.space.title : `${props.space.title} detail`} eager
           />
           <Show when={slides.length > 1}><span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span></Show>
-          <Show when={active().caption} keyed>
+          <Show when={props.space.slug === "pod-room" ? undefined : active().caption} keyed>
             {(caption) => <figcaption>{caption[0]}<br /><em>{caption[1]}</em></figcaption>}
           </Show>
         </figure>
@@ -506,16 +566,37 @@ export function SpacePage(props: { index: number }) {
   if (space.slug === "fluid-canvas") return <FluidCanvas eyebrow={eyebrow} />;
 
   const details = roomDetails[space.slug];
+  const isPodRoom = space.slug === "pod-room";
   return (
-    <Page theme="space-page" space>
-      <Heading eyebrow={eyebrow} first={space.title} subtitle={space.description} />
+    <Page theme={isPodRoom ? "space-page pod-room-page" : "space-page"} space>
+      <Heading eyebrow={eyebrow} first={space.title} subtitle={isPodRoom ? "An acoustically treated video podcast studio in HSR Layout, Bengaluru." : space.description} />
       <RoomGallery space={space} details={details} />
       <section class="room-details">
         <div><p class="eyebrow">About this space</p><h2>{details.about}</h2></div>
         <div>
-          <p class="details-copy">{roomCopy}</p>
-          <IdealFor slug={space.slug} />
-          <dl class="room-specs"><div><dt>Size</dt><dd>XYZ</dd></div><div><dt>Capacity</dt><dd>XYZ</dd></div></dl>
+          <Show when={isPodRoom} fallback={
+            <>
+              <p class="details-copy">{roomCopy}</p>
+              <IdealFor slug={space.slug} />
+              <dl class="room-specs"><div><dt>Size</dt><dd>XYZ</dd></div><div><dt>Capacity</dt><dd>XYZ</dd></div></dl>
+            </>
+          }>
+            <div class="details-copy">{podRoomCopy.map((paragraph) => <p>{paragraph}</p>)}</div>
+            <div class="pod-room-features">
+              <For each={podRoomSections}>{(section) => <PodRoomFeatureGroup section={section} />}</For>
+            </div>
+            <section class="pod-room-specifications">
+              <h3 class="eyebrow">Space Specifications</h3>
+              <dl class="room-specs">
+                <div><dt>Dimensions</dt><dd>17 ft × 12 ft</dd></div>
+                <div><dt>Area</dt><dd>204 sq. ft.</dd></div>
+                <div>
+                  <dt>Team Capacity</dt>
+                  <dd>6–7 people <small>Subject to setup confirmation</small></dd>
+                </div>
+              </dl>
+            </section>
+          </Show>
         </div>
       </section>
     </Page>
