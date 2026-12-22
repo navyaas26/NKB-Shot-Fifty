@@ -102,26 +102,31 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-photo.is-current { opacity: 1; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
 .hero-gallery { touch-action: pan-y; }
-.hero-arrow {
+.hero-dots {
   position: absolute;
   z-index: 1;
-  top: 50%;
-  display: grid;
-  width: clamp(44px, 3.6vw, 56px);
-  height: clamp(44px, 3.6vw, 56px);
-  place-items: center;
-  border-radius: 50%;
-  background: #f5f4f1d9;
-  box-shadow: 0 6px 20px #2a1d1726;
-  color: var(--ink);
-  font-size: clamp(20px, 1.6vw, 24px);
-  translate: 0 -50%;
-  transition: background 200ms ease, scale 200ms ease;
+  bottom: clamp(14px, 2.4vw, 28px);
+  left: 50%;
+  display: flex;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #2a1d1740;
+  translate: -50% 0;
 }
-.hero-arrow:hover { background: var(--paper); scale: 1.06; }
-.hero-arrow-prev { left: clamp(14px, 2.8vw, 40px); }
-.hero-arrow-next { right: clamp(14px, 2.8vw, 40px); }
-.hero-arrow:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+/* The button is a 32px tap target; the dot itself is drawn by ::before. */
+.hero-dot { display: grid; width: 26px; height: 32px; place-items: center; transition: width 300ms ease; }
+.hero-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f5f4f1a6;
+  transition: width 300ms ease, background 300ms ease;
+}
+.hero-dot:hover::before { background: #f5f4f1e6; }
+.hero-dot[aria-current="true"] { width: 38px; }
+.hero-dot[aria-current="true"]::before { width: 22px; background: var(--paper); }
+.hero-dot:focus-visible { outline: 2px solid var(--paper); outline-offset: -4px; border-radius: 999px; }
 .hero-whatsapp {
   position: fixed;
   z-index: 10;
@@ -588,5 +593,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   @view-transition { navigation: none; }
-  .hero-photo, .hero-arrow { transition: none; }
+  .hero-photo, .hero-dot, .hero-dot::before { transition: none; }
 }

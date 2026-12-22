@@ -30,11 +30,12 @@ function Hero() {
   const [slide, setSlide] = createSignal(0);
   const [manual, setManual] = createSignal(false);
   const advance = () => setSlide((index) => (index + 1) % heroPhotos.length);
-  // Arrows and swipes take over from auto-rotation.
-  const move = (change: number) => {
+  // Dots and swipes take over from auto-rotation.
+  const show = (index: number) => {
     setManual(true);
-    setSlide((index) => (index + change + heroPhotos.length) % heroPhotos.length);
+    setSlide((index + heroPhotos.length) % heroPhotos.length);
   };
+  const move = (change: number) => show(slide() + change);
   let touchStart: { x: number; y: number } | undefined;
   if (heroPhotos.length > 1) {
     onSettled(() => {
@@ -78,10 +79,14 @@ function Hero() {
           )}
         </For>
         <Show when={heroPhotos.length > 1}>
-          <button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous studio photo"
-            aria-description="Stops automatic rotation." onClick={() => move(-1)}>←</button>
-          <button class="hero-arrow hero-arrow-next" type="button" aria-label="Next studio photo"
-            aria-description="Stops automatic rotation." onClick={() => move(1)}>→</button>
+          <div class="hero-dots" role="group" aria-label="Choose a studio photo">
+            <For each={heroPhotos}>
+              {(image, index) => (
+                <button class="hero-dot" type="button" aria-label={`Photo ${index() + 1}: ${image.alt}`}
+                  aria-current={slide() === index() ? "true" : undefined} onClick={() => show(index())} />
+              )}
+            </For>
+          </div>
           <p class="sr-only" role="status">
             {manual() ? `Photo ${slide() + 1} of ${heroPhotos.length}. ${heroPhotos[slide()].alt}` : ""}
           </p>
