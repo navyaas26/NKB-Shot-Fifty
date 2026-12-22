@@ -1,0 +1,54 @@
+{
+  "subtitle": "Portfolio coming soon. Layout preview.",
+  "showPreviewNotice": true,
+  "projects": [
+    {
+      "title": "Project title",
+      "category": "Podcasts",
+      "tone": "clay",
+      "height": 480
+    },
+    {
+      "title": "Project title",
+      "category": "Reels & Shorts",
+      "tone": "sand",
+      "height": 330
+    },
+    {
+      "title": "Project title",
+      "category": "Photography",
+      "tone": "green",
+      "height": 390
+    },
+    {
+      "title": "Project title",
+      "category": "Brand Films",
+      "tone": "sand",
+      "height": 360
+    },
+    {
+      "title": "Project title",
+      "category": "Photography",
+      "tone": "green",
+      "height": 390
+    },
+    {
+      "title": "Project title",
+      "category": "Podcasts",
+      "tone": "clay",
+      "height": 420
+    },
+    {
+      "title": "Project title",
+      "category": "Personal Branding",
+      "tone": "green",
+      "height": 330
+    },
+    {
+      "title": "Project title",
+      "category": "Brand Films",
+      "tone": "sand",
+      "height": 360
+    }
+  ]
+}

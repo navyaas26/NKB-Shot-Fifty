@@ -1,0 +1,57 @@
+import portfolio from "../content/portfolio.json";
+import testimonials from "../content/testimonials.json";
+import { addressLines, asset, email, heroPhotos, phone, spaces, studioMap } from "./home-content";
+
+export type PageMetadata = { title: string; description: string; image: string; indexable: boolean };
+const brand = "NKB Shot Fifty";
+const cover = asset(heroPhotos[0].photo);
+
+function page(title: string, description: string, image = cover, indexable = true): PageMetadata {
+  return { title: `${title} | ${brand}`, description, image, indexable };
+}
+
+export const publicPages: Record<string, PageMetadata> = {
+  "/": page("Podcast & Content Studio in HSR Layout, Bengaluru", "NKB Shot Fifty is a content creation and podcast studio in HSR Layout, Bengaluru, for video podcasts, photoshoots, brand content and small events."),
+  "/services": page("Podcast, Photo & Video Production Services", "Explore NKB Shot Fifty’s studio and production services in Bengaluru, including video podcasts, product photography, UGC ads and brand films."),
+  "/faqs": page("Studio Rental & Booking FAQs", "Find answers about booking NKB Shot Fifty in HSR Layout, Bengaluru, including studio facilities, equipment, production support and rental policies."),
+  "/contact": page("Contact Our Studio in HSR Layout, Bengaluru", "Contact NKB Shot Fifty to enquire about a shoot or get directions to our content creation and podcast studio in HSR Layout, Bengaluru."),
+  "/portfolio": page("Shot Here – Studio Portfolio", portfolio.subtitle, cover, !portfolio.showPreviewNotice),
+  "/testimonials": page("Studio Love – Client Testimonials", testimonials.subtitle, cover, !testimonials.showPreviewNotice),
+  "/studio-policy": page("Studio Policy & Terms of Use", "Read NKB Shot Fifty’s studio booking, payment, rental and usage policies before reserving a shoot in Bengaluru."),
+  ...Object.fromEntries(spaces.map((space) => [
+    `/spaces/${space.slug}`,
+    page(`${space.title} – ${space.slug === "pod-room" ? "Podcast Studio" : "Studio Space"} in Bengaluru`, space.summary, asset(space.photo)),
+  ])),
+};
+
+export const adminPage = page("Studio CMS", "Sign in to the NKB Shot Fifty content editor.", cover, false);
+export const missingPage = page("Page Not Found", "This page on NKB Shot Fifty could not be found.", cover, false);
+
+export function studioSchema(origin: string) {
+  const streetLines = addressLines.length > 1 ? addressLines.slice(0, -1) : addressLines;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${origin}/#website`, name: brand, url: `${origin}/` },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${origin}/#studio`,
+        name: brand,
+        description: publicPages["/"].description,
+        url: `${origin}/`,
+        image: new URL(cover, origin).href,
+        telephone: `+91${phone}`,
+        email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: streetLines.map((line) => line.replace(/[,.]\s*$/, "")).join(", "),
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          postalCode: addressLines.join(" ").match(/\b[1-9][0-9]{5}\b/)?.[0],
+          addressCountry: "IN",
+        },
+        hasMap: studioMap,
+      },
+    ],
+  };
+}

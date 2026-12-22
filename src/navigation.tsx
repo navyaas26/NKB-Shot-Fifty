@@ -1,10 +1,13 @@
+import { useContext } from "solid-js";
 import { asset, links } from "./home-content";
+import { SitePath } from "./site-location";
 
 export const secondaryLinks = links.filter((link) => link.target !== "/#spaces" && link.target !== "/studio-policy");
 
 export function NavLink(props: { link: (typeof links)[number]; close?: () => void }) {
-  const active = () => window.location.pathname === props.link.target
-    || (props.link.label === "Spaces" && window.location.pathname.startsWith("/spaces/"));
+  const path = useContext(SitePath);
+  const active = () => path === props.link.target
+    || (props.link.label === "Spaces" && path.startsWith("/spaces/"));
   return (
     <a href={props.link.target} aria-current={active() ? "page" : undefined} onClick={props.close}>
       {props.link.label}
@@ -34,6 +37,7 @@ export function SiteHeader(props: { backTo?: "/" | "/#spaces" }) {
 
 function Menu() {
   let menu!: HTMLDialogElement;
+  const path = useContext(SitePath);
 
   return (
     <>
@@ -52,9 +56,9 @@ function Menu() {
           <p class="eyebrow">Menu</p>
           <nav aria-label="Main navigation">
             {links.map((link) => (
-              <div class={["menu-row", { "current-row": window.location.pathname === link.target }]}>
+              <div class={["menu-row", { "current-row": path === link.target }]}>
                 <NavLink link={link} close={() => menu.close()} />
-                <span aria-hidden="true">{window.location.pathname === link.target ? "●" : "→"}</span>
+                <span aria-hidden="true">{path === link.target ? "●" : "→"}</span>
               </div>
             ))}
           </nav>

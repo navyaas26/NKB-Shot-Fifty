@@ -1,6 +1,6 @@
-import { createSignal, For, onCleanup, Show } from "solid-js";
+import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import {
-  addressLines, amenities, asset, email, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
+  about, addressLines, amenities, asset, email, heroPhotos, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
   type AccordionItem,
 } from "./home-content";
 import { NavLink, secondaryLinks, SiteHeader } from "./navigation";
@@ -8,13 +8,8 @@ import { homeFaqs } from "./faq-content";
 
 const mobile = "(max-width: 700px)";
 const number = (index: number) => String(index + 1).padStart(2, "0");
-const heroPhotos = [
-  { photo: "studio-pod-01.jpg", alt: "Pod Room with two armchairs and studio lights" },
-  { photo: "studio-lounge-01.jpg", alt: "Shoot Lounge with terracotta walls, seating, and green doors" },
-  { photo: "studio-fluid-02.jpg", alt: "Blue Fluid Canvas backdrop with an armchair and sculptural lamp" },
-  { photo: "studio-prep-01.jpg", alt: "The Prep Room with a lighted vanity and styling area" },
-  { photo: "studio-fluid-01.jpg", alt: "Burgundy Fluid Canvas backdrop with a lounge chair and tropical greenery" },
-];
+const formattedPhone = `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`;
+const contactPattern = new RegExp(`(${[email, formattedPhone].map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
 
 export function ResponsiveImage(props: {
   desktop: string;
@@ -34,12 +29,16 @@ export function ResponsiveImage(props: {
 function Hero() {
   const [slide, setSlide] = createSignal(0);
   const [manual, setManual] = createSignal(false);
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const advance = () => setSlide((index) => (index + 1) % heroPhotos.length);
-  const timer = window.setInterval(() => {
-    if (!manual() && !document.hidden && !reducedMotion.matches) advance();
-  }, 3000);
-  onCleanup(() => window.clearInterval(timer));
+  if (heroPhotos.length > 1) {
+    onSettled(() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const timer = window.setInterval(() => {
+        if (!manual() && !document.hidden && !reducedMotion.matches) advance();
+      }, 3000);
+      onCleanup(() => window.clearInterval(timer));
+    });
+  }
 
   return (
     <div class="hero" id="home">
@@ -51,12 +50,14 @@ function Hero() {
             src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
             loading={index() === 0 ? "eager" : "lazy"} />}
         </For>
-        <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
-          aria-description="Activating the photo stops automatic rotation."
-          onClick={() => { setManual(true); advance(); }} />
-        <p class="sr-only" role="status">
-          {manual() ? `Photo ${slide() + 1} of ${heroPhotos.length}. ${heroPhotos[slide()].alt}` : ""}
-        </p>
+        <Show when={heroPhotos.length > 1}>
+          <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
+            aria-description="Activating the photo stops automatic rotation."
+            onClick={() => { setManual(true); advance(); }} />
+          <p class="sr-only" role="status">
+            {manual() ? `Photo ${slide() + 1} of ${heroPhotos.length}. ${heroPhotos[slide()].alt}` : ""}
+          </p>
+        </Show>
       </section>
     </div>
   );
@@ -133,9 +134,9 @@ export function Accordion(props: {
                     <div class="faq-answer">
                       <For each={blocks()}>
                         {(block) => typeof block === "string"
-                          ? <p>{block.split(/(team@nkbshotfifty\.com|\+91 89047 52123)/g).map((part) =>
+                          ? <p>{block.split(contactPattern).map((part) =>
                               part === email ? <a href={`mailto:${email}`}>{part}</a>
-                              : part === "+91 89047 52123" ? <a href={`tel:+91${phone}`}>{part}</a>
+                              : part === formattedPhone ? <a href={`tel:+91${phone}`}>{part}</a>
                               : part
                             )}</p>
                           : <ul>{block.map((line) => <li>{line}</li>)}</ul>}
@@ -225,8 +226,7 @@ export function Home() {
             <div>
               <p class="eyebrow" id="about-title">About the studio</p>
               <p class="statement">
-                Not your usual studio. <em>NKB Shot Fifty</em> is a design-led content space in
-                HSR Layout, Bengaluru, built for <em>stories, shoots and everything in between</em>
+                {about.opening} <em>{about.studioName}</em> {about.description} <em>{about.closing}</em>
               </p>
             </div>
             <ul class="pillars">

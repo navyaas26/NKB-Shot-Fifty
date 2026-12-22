@@ -1,0 +1,892 @@
+[
+  {
+    "name": "home",
+    "label": "Home",
+    "fields": [
+      {
+        "name": "heroPhotos",
+        "label": "Carousel photos",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "photo",
+            "label": "Photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "alt",
+            "label": "Image description",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{alt}"
+          }
+        }
+      },
+      {
+        "name": "about",
+        "label": "Studio intro",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "opening",
+            "label": "Opening sentence",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "studioName",
+            "label": "Highlighted studio name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Main description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "closing",
+            "label": "Highlighted ending",
+            "type": "string",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "pillars",
+        "label": "About illustrations",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "desktop",
+            "label": "Desktop illustration",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "mobile",
+            "label": "Mobile illustration",
+            "type": "image",
+            "required": true
+          }
+        ],
+        "list": {
+          "min": 3,
+          "max": 3,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{title}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "spaces",
+    "label": "Spaces and galleries",
+    "fields": [
+      {
+        "name": "podRoom",
+        "label": "Pod Room",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Page subtitle",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "label": "Home card description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "photo",
+            "label": "Main photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "about",
+            "label": "About this space heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "paragraphs",
+            "label": "About paragraphs",
+            "type": "text",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          },
+          {
+            "name": "gallery",
+            "label": "Additional gallery photos",
+            "type": "image",
+            "options": {
+              "multiple": true
+            }
+          },
+          {
+            "name": "features",
+            "label": "Expandable sections",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "label": "Heading",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "items",
+                "label": "Features",
+                "type": "string",
+                "required": true,
+                "list": {
+                  "min": 1
+                }
+              },
+              {
+                "name": "note",
+                "label": "Extra note",
+                "type": "text"
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{title}"
+              }
+            }
+          },
+          {
+            "name": "specifications",
+            "label": "Specifications",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "dimensions",
+                "label": "Dimensions",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "area",
+                "label": "Area",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "capacity",
+                "label": "Team capacity",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "capacityNote",
+                "label": "Capacity note",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "shootLounge",
+        "label": "Shoot Lounge",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Page subtitle",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "label": "Home card description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "photo",
+            "label": "Main photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "about",
+            "label": "About this space heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "paragraphs",
+            "label": "About paragraphs",
+            "type": "text",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          },
+          {
+            "name": "gallery",
+            "label": "Additional gallery photos",
+            "type": "image",
+            "options": {
+              "multiple": true
+            }
+          },
+          {
+            "name": "idealFor",
+            "label": "Ideal for",
+            "type": "string",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "fluidCanvas",
+        "label": "Fluid Canvas",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Page subtitle",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "label": "Home card description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "photo",
+            "label": "Main photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "tagline",
+            "label": "Second subtitle line",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "idealFor",
+            "label": "Ideal for",
+            "type": "string",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          },
+          {
+            "name": "looks",
+            "label": "Six looks",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "name",
+                "label": "Name",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "mood",
+                "label": "Mood",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "photo",
+                "label": "Photo",
+                "type": "image",
+                "required": true
+              },
+              {
+                "name": "description",
+                "label": "Description",
+                "type": "text",
+                "required": true
+              }
+            ],
+            "list": {
+              "min": 6,
+              "max": 6,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{name}"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "prepRoom",
+        "label": "The Prep Room",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Page subtitle",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "label": "Home card description",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "photo",
+            "label": "Main photo",
+            "type": "image",
+            "required": true
+          },
+          {
+            "name": "about",
+            "label": "About this space heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "paragraphs",
+            "label": "About paragraphs",
+            "type": "text",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          },
+          {
+            "name": "gallery",
+            "label": "Additional gallery photos",
+            "type": "image",
+            "options": {
+              "multiple": true
+            }
+          },
+          {
+            "name": "idealFor",
+            "label": "Ideal for",
+            "type": "string",
+            "required": true,
+            "list": {
+              "min": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "services",
+    "label": "Services",
+    "fields": [
+      {
+        "name": "items",
+        "label": "Services",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Service title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "label": "Description",
+            "type": "text",
+            "required": true
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{title}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "faqs",
+    "label": "FAQs",
+    "fields": [
+      {
+        "name": "categories",
+        "label": "Categories",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "id",
+            "label": "Category ID",
+            "type": "string",
+            "required": true,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Use a unique, lowercase ID with hyphens. Existing IDs keep shared FAQ links working."
+          },
+          {
+            "name": "title",
+            "label": "Category name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "items",
+            "label": "Questions",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "id",
+                "label": "Question ID",
+                "type": "string",
+                "required": true,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Use a unique, lowercase ID with hyphens. Existing IDs keep shared FAQ links working."
+              },
+              {
+                "name": "title",
+                "label": "Question",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "homeOrder",
+                "label": "Home page position",
+                "type": "number",
+                "description": "Enter 1 for the first featured question, 2 for the second, and so on. Leave blank to show this question only on the FAQ page.",
+                "options": {
+                  "min": 1
+                }
+              },
+              {
+                "name": "answer",
+                "label": "Answer",
+                "type": "block",
+                "required": true,
+                "list": {
+                  "min": 1
+                },
+                "blocks": [
+                  {
+                    "name": "paragraph",
+                    "label": "Paragraph",
+                    "fields": [
+                      {
+                        "name": "text",
+                        "label": "Paragraph text",
+                        "type": "text",
+                        "required": true
+                      }
+                    ]
+                  },
+                  {
+                    "name": "list",
+                    "label": "Bullet list",
+                    "fields": [
+                      {
+                        "name": "items",
+                        "label": "List items",
+                        "type": "string",
+                        "required": true,
+                        "list": {
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{title}"
+              }
+            }
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{title}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "portfolio",
+    "label": "Shot Here",
+    "fields": [
+      {
+        "name": "subtitle",
+        "label": "Intro copy",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "showPreviewNotice",
+        "label": "Show sample content notice",
+        "type": "boolean"
+      },
+      {
+        "name": "projects",
+        "label": "Projects",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Project title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "category",
+            "label": "Category",
+            "type": "select",
+            "required": true,
+            "options": {
+              "values": [
+                "Podcasts",
+                "Reels & Shorts",
+                "Brand Films",
+                "Photography",
+                "Personal Branding"
+              ]
+            }
+          },
+          {
+            "name": "photo",
+            "label": "Cover photo",
+            "type": "image"
+          },
+          {
+            "name": "url",
+            "label": "Project link",
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "description": "Paste a public HTTPS link."
+          },
+          {
+            "name": "tone",
+            "label": "Card colour",
+            "type": "select",
+            "required": true,
+            "default": "clay",
+            "options": {
+              "values": [
+                "clay",
+                "sand",
+                "green"
+              ]
+            }
+          },
+          {
+            "name": "height",
+            "label": "Card height",
+            "type": "number",
+            "required": true,
+            "default": 390,
+            "options": {
+              "min": 300,
+              "max": 500
+            }
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{title}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "testimonials",
+    "label": "Studio Love",
+    "fields": [
+      {
+        "name": "subtitle",
+        "label": "Intro copy",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "showPreviewNotice",
+        "label": "Show sample content notice",
+        "type": "boolean"
+      },
+      {
+        "name": "videos",
+        "label": "Video testimonials",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "client",
+            "label": "Client name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "role",
+            "label": "Role and company",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "duration",
+            "label": "Duration",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "poster",
+            "label": "Cover photo",
+            "type": "image"
+          },
+          {
+            "name": "url",
+            "label": "Video link",
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "description": "Paste a public HTTPS link."
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{client}"
+          }
+        }
+      },
+      {
+        "name": "reviews",
+        "label": "Written reviews",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "quote",
+            "label": "Review",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "client",
+            "label": "Client name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "role",
+            "label": "Role and company",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "initial",
+            "label": "Avatar initial",
+            "type": "string"
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{client}"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "site",
+    "label": "Contact details",
+    "fields": [
+      {
+        "name": "email",
+        "label": "Studio email",
+        "type": "string",
+        "required": true,
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      {
+        "name": "phone",
+        "label": "Studio phone",
+        "type": "string",
+        "required": true,
+        "pattern": "^[0-9]{10}$",
+        "description": "Enter the 10-digit Indian phone number without spaces or the country code."
+      },
+      {
+        "name": "whatsappNumber",
+        "label": "WhatsApp number",
+        "type": "string",
+        "required": true,
+        "pattern": "^[1-9][0-9]{6,14}$",
+        "description": "Include the country code and enter digits only."
+      },
+      {
+        "name": "addressLines",
+        "label": "Address lines",
+        "type": "string",
+        "required": true,
+        "list": {
+          "min": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "studio-policy",
+    "label": "Studio Policy",
+    "fields": [
+      {
+        "name": "intro",
+        "label": "Introduction",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "sections",
+        "label": "Policy sections",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Section heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "intro",
+            "label": "Section intro",
+            "type": "text"
+          },
+          {
+            "name": "items",
+            "label": "Policy statements",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "text",
+                "label": "Statement",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "conditions",
+                "label": "Additional bullet points",
+                "type": "text",
+                "list": true
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{text}"
+              }
+            }
+          }
+        ],
+        "list": {
+          "min": 1,
+          "collapsible": {
+            "collapsed": true,
+            "summary": "{title}"
+          }
+        }
+      },
+      {
+        "name": "closing",
+        "label": "Closing statement",
+        "type": "text",
+        "required": true
+      }
+    ]
+  }
+]

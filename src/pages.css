@@ -179,6 +179,11 @@
 .placeholder-project.tone-green { background: #496846; }
 .placeholder-project h2 { font-size: clamp(21px, 2.09vw, 30px); line-height: 1.2; }
 .placeholder-project p { margin-top: 10px; font-size: 15px; opacity: .9; }
+.placeholder-project.has-cover { justify-content: flex-start; gap: 8px; }
+.placeholder-project.has-cover p { margin-top: 0; }
+.cms-cover { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; }
+.video-poster { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; object-fit: cover; }
+.cms-media-link { margin-top: 6px; text-decoration: underline; }
 .placeholder-mark { position: absolute; top: 46%; left: 50%; width: 76px; aspect-ratio: 1; transform: translate(-50%, -50%); }
 .placeholder-mark img { position: absolute; width: 100%; height: auto; }
 .play-mark img + img { inset: 34% 27% auto auto; width: 36%; }

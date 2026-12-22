@@ -1,0 +1,35 @@
+{
+  "subtitle": "They came. They shot. Here's what they had to say.",
+  "showPreviewNotice": true,
+  "videos": [
+    {
+      "client": "Client name",
+      "role": "Role · Company",
+      "duration": "0:45"
+    },
+    {
+      "client": "Client name",
+      "role": "Role · Company",
+      "duration": "1:12"
+    },
+    {
+      "client": "Client name",
+      "role": "Role · Company",
+      "duration": "0:58"
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "Client review to be added.",
+      "client": "Client name",
+      "role": "Role · Company",
+      "initial": "A"
+    },
+    {
+      "quote": "Client review to be added.",
+      "client": "Client name",
+      "role": "Role · Company",
+      "initial": "A"
+    }
+  ]
+}

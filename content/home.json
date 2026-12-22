@@ -1,0 +1,50 @@
+{
+  "heroPhotos": [
+    {
+      "photo": "/figma/studio-pod-01.jpg",
+      "alt": "Pod Room with two armchairs and studio lights"
+    },
+    {
+      "photo": "/figma/studio-lounge-01.jpg",
+      "alt": "Shoot Lounge with terracotta walls, seating, and green doors"
+    },
+    {
+      "photo": "/figma/studio-fluid-02.jpg",
+      "alt": "Blue Fluid Canvas backdrop with an armchair and sculptural lamp"
+    },
+    {
+      "photo": "/figma/studio-prep-01.jpg",
+      "alt": "The Prep Room with a lighted vanity and styling area"
+    },
+    {
+      "photo": "/figma/studio-fluid-01.jpg",
+      "alt": "Burgundy Fluid Canvas backdrop with a lounge chair and tropical greenery"
+    }
+  ],
+  "about": {
+    "opening": "Not your usual studio.",
+    "studioName": "NKB Shot Fifty",
+    "description": "is a design-led content space in HSR Layout, Bengaluru, built for",
+    "closing": "stories, shoots and everything in between"
+  },
+  "pillars": [
+    {
+      "title": "Podcasts",
+      "description": "Conversations, brought into focus",
+      "desktop": "/figma/32b260cfe424b847.png",
+      "mobile": "/figma/97c01e41a615c585.png"
+    },
+    {
+      "title": "Photography",
+      "description": "Fashion, editorial & product shoots, perfectly curated",
+      "desktop": "/figma/888d59cdfd055d22.png",
+      "mobile": "/figma/4585f542c393f013.png"
+    },
+    {
+      "title": "Small Events",
+      "description": "Workshops & intimate gatherings, intentionally designed",
+      "desktop": "/figma/f9d0979f87244ef2.png",
+      "mobile": "/figma/8ad3b25ad94edaa8.png"
+    }
+  ]
+}

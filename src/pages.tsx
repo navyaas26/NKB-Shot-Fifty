@@ -1,4 +1,6 @@
-import { createMemo, createSignal, For, onCleanup, Show, type Element } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, onSettled, Show, type Element } from "solid-js";
+import portfolio from "../content/portfolio.json";
+import testimonials from "../content/testimonials.json";
 import { Accordion, ResponsiveImage, StudioAddress } from "./home";
 import { asset, email, phone, services, spaces, whatsapp } from "./home-content";
 import { faqCategories } from "./faq-content";
@@ -55,7 +57,7 @@ export function ServicesPage() {
 
 export function FaqsPage() {
   const [query, setQuery] = createSignal("");
-  const [fragment, setFragment] = createSignal(window.location.hash.slice(1));
+  const [fragment, setFragment] = createSignal("");
   const groups = createMemo(() => {
     const terms = query().trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return faqCategories;
@@ -82,11 +84,13 @@ export function FaqsPage() {
     setFragment(id);
     scrollToFragment(id);
   };
-  window.addEventListener("hashchange", syncFragment);
-  scrollToFragment(fragment());
-  onCleanup(() => {
-    window.removeEventListener("hashchange", syncFragment);
-    cancelAnimationFrame(scrollFrame);
+  onSettled(() => {
+    window.addEventListener("hashchange", syncFragment);
+    syncFragment();
+    onCleanup(() => {
+      window.removeEventListener("hashchange", syncFragment);
+      cancelAnimationFrame(scrollFrame);
+    });
   });
 
   return (
@@ -198,16 +202,9 @@ export function StudioPolicyPage() {
 }
 
 const filters = ["All", "Podcasts", "Reels & Shorts", "Brand Films", "Photography", "Personal Branding"];
-const projects = [
-  { category: "Podcasts", tone: "clay", height: 480 },
-  { category: "Reels & Shorts", tone: "sand", height: 330 },
-  { category: "Photography", tone: "green", height: 390 },
-  { category: "Brand Films", tone: "sand", height: 360 },
-  { category: "Photography", tone: "green", height: 390 },
-  { category: "Podcasts", tone: "clay", height: 420 },
-  { category: "Personal Branding", tone: "green", height: 330 },
-  { category: "Brand Films", tone: "sand", height: 360 },
-];
+const projects: readonly {
+  title: string; category: string; tone: string; height: number; photo?: string; url?: string;
+}[] = portfolio.projects;
 
 function PlaceholderMark(props: { photo?: boolean; light?: boolean }) {
   return (
@@ -238,8 +235,8 @@ export function PortfolioPage() {
     <Page theme="portfolio-page">
       <div class="page-lead">
         <div>
-          <Heading eyebrow="Shot Here" first="Selected work," second="shot here." subtitle="Portfolio coming soon. Layout preview." />
-          <p class="preview-badge">Sample layout · Placeholder content</p>
+          <Heading eyebrow="Shot Here" first="Selected work," second="shot here." subtitle={portfolio.subtitle} />
+          <Show when={portfolio.showPreviewNotice}><p class="preview-badge">Sample layout · Placeholder content</p></Show>
         </div>
         <aside class="editorial-note">
           <p>A collection of</p>
@@ -259,17 +256,23 @@ export function PortfolioPage() {
           <div class="portfolio-column">
             <For each={column(index)}>
               {(project) => (
-                <article class={`placeholder-project tone-${project.tone}`} style={{ "--project-height": String(project.height) }}>
-                  <PlaceholderMark photo={project.tone === "green"} light={project.tone === "sand"} />
-                  <h2>Project title</h2>
+                <article class={[`placeholder-project tone-${project.tone}`, { "has-cover": !!project.photo }]}
+                  style={{ "--project-height": String(project.height) }}>
+                  <Show when={project.photo} fallback={<PlaceholderMark photo={project.tone === "green"} light={project.tone === "sand"} />}>
+                    {(photo) => <img class="cms-cover" src={asset(photo())} alt="" loading="lazy" />}
+                  </Show>
+                  <h2>{project.title}</h2>
                   <p>{project.category}</p>
+                  <Show when={project.url?.startsWith("https://")}>
+                    <a class="cms-media-link" href={project.url} aria-label={`View ${project.title}`}>View project</a>
+                  </Show>
                 </article>
               )}
             </For>
           </div>
         ))}
       </div>
-      <Show when={category() === "All" && !all()}>
+      <Show when={category() === "All" && !all() && projects.length > 6}>
         <button class="outline-button" type="button" aria-controls="work-grid" onClick={() => setAll(true)}>Load more work</button>
       </Show>
       <footer class="portfolio-footer">
@@ -280,7 +283,8 @@ export function PortfolioPage() {
   );
 }
 
-const videos = ["0:45", "1:12", "0:58"];
+const videos: readonly { client: string; role: string; duration: string; poster?: string; url?: string }[] = testimonials.videos;
+const reviews: readonly { quote: string; client: string; role: string; initial?: string }[] = testimonials.reviews;
 
 export function TestimonialsPage() {
   let carousel!: HTMLDivElement;
@@ -298,8 +302,8 @@ export function TestimonialsPage() {
     <Page theme="testimonials-page">
       <div class="page-lead">
         <div>
-          <Heading eyebrow="Studio Love" first="Kind words," second="on camera." subtitle="They came. They shot. Here's what they had to say." />
-          <p class="preview-badge">Sample layout · Placeholder content</p>
+          <Heading eyebrow="Studio Love" first="Kind words," second="on camera." subtitle={testimonials.subtitle} />
+          <Show when={testimonials.showPreviewNotice}><p class="preview-badge">Sample layout · Placeholder content</p></Show>
         </div>
         <aside class="editorial-note">
           <p>Real stories</p>
@@ -311,30 +315,39 @@ export function TestimonialsPage() {
         const offsets = Array.from(carousel.children, (card) => Math.abs((card as HTMLElement).offsetLeft - carousel.scrollLeft));
         setSlide(offsets.indexOf(Math.min(...offsets)));
       }}>
-        {videos.map((duration) => (
+        {videos.map((video) => (
           <article>
-            <div class="video-preview">
-              <div><span>Video testimonial</span><span>{duration}</span></div>
-              <PlaceholderMark />
-              <span>Video placeholder · 9:16</span>
-            </div>
-            <h2>Client name</h2><p>Role · Company</p>
+            <Show when={video.poster} fallback={
+              <div class="video-preview">
+                <div><span>Video testimonial</span><span>{video.duration}</span></div>
+                <PlaceholderMark />
+                <Show when={!video.url?.startsWith("https://")}><span>Video placeholder · 9:16</span></Show>
+              </div>
+            }>
+              {(poster) => <img class="video-poster" src={asset(poster())} alt="" loading="lazy" />}
+            </Show>
+            <h2>{video.client}</h2><p>{video.role}</p>
+            <Show when={video.url?.startsWith("https://")}>
+              <a class="cms-media-link" href={video.url} aria-label={`Watch ${video.client}’s testimonial`}>Watch testimonial · {video.duration}</a>
+            </Show>
           </article>
         ))}
       </div>
-      <div class="carousel-controls" aria-label="Testimonial slides">
-        <button type="button" aria-label="Previous slide" onClick={() => goTo(slide() - 1)}>←</button>
-        <span>{slide() + 1} / {videos.length}</span>
-        <button type="button" aria-label="Next slide" onClick={() => goTo(slide() + 1)}>→</button>
-      </div>
+      <Show when={videos.length > 1}>
+        <div class="carousel-controls" aria-label="Testimonial slides">
+          <button type="button" aria-label="Previous slide" onClick={() => goTo(slide() - 1)}>←</button>
+          <span>{slide() + 1} / {videos.length}</span>
+          <button type="button" aria-label="Next slide" onClick={() => goTo(slide() + 1)}>→</button>
+        </div>
+      </Show>
       <section class="written-reviews" aria-labelledby="reviews-title">
         <h2 id="reviews-title" class="eyebrow">Written reviews</h2>
         <div>
-          {[0, 1].map(() => (
+          {reviews.map((review) => (
             <figure>
               <span aria-hidden="true">“</span>
-              <blockquote>Client review to be added.</blockquote>
-              <figcaption><strong>A</strong><div>Client name<small>Role · Company</small></div></figcaption>
+              <blockquote>{review.quote}</blockquote>
+              <figcaption><strong>{review.initial || review.client.charAt(0)}</strong><div>{review.client}<small>{review.role}</small></div></figcaption>
             </figure>
           ))}
         </div>
@@ -343,90 +356,18 @@ export function TestimonialsPage() {
   );
 }
 
-const uses: Record<string, string[]> = {
-  "shoot-lounge": ["Photo & video shoots", "Lookbooks", "Workshops"],
-  "fluid-canvas": ["Modular backdrops", "Slide · Stack · Shoot"],
-  "prep-room": ["Makeup", "Styling", "Changing"],
-};
-
-const roomDetails: Record<string, {
-  about: string;
-  description: readonly string[];
-  gallery: string[];
-}> = {
-  "pod-room": {
-    about: "Conversations, brought into focus.",
-    description: [
-      "Some conversations deserve a better setting.",
-      "Step into our design-led, acoustically treated podcast studio, featuring multiple backdrops, premium furniture, curated props and flexible seating arrangements.",
-      "Whether you're recording your first podcast, interviewing an industry leader or building your personal brand, there's a setup for every kind of conversation.",
-      "Bring your own crew or let our production team take care of the cameras, lighting and sound.",
-    ],
-    gallery: ["studio-pod-02.jpg", "studio-pod-03.jpg"],
-  },
-  "shoot-lounge": {
-    about: "A design-led open photo & video shoot area.",
-    description: ["The open floor, terracotta walls and built-in seating give you different angles for lookbooks, brand photography and video shoots."],
-    gallery: ["studio-lounge-02.jpg", "studio-lounge-03.jpg", "studio-lounge-04.jpg", "studio-lounge-05.jpg", "studio-lounge-06.jpg", "studio-lounge-07.jpg"],
-  },
-  "prep-room": {
-    about: "Makeup, styling & changing room.",
-    description: ["Use the illuminated vanity for makeup and styling, with a dedicated changing area for outfit changes between takes."],
-    gallery: [],
-  },
-};
-
-const looks = [
-  { name: "The Muse", mood: "Bold. Moody. Dramatic.", photo: "studio-fluid-01.jpg", description: "A deep burgundy backdrop pairs with tropical foliage and warm lighting for expressive portraits and brand films." },
-  { name: "The Blue Edit", mood: "Cool. Classic. Confident.", photo: "studio-fluid-02.jpg", description: "Blue panelling, rich upholstery and a sculptural lamp make a polished setting for interviews and personal branding." },
-  { name: "Look 03", mood: "Checked backdrop", photo: "studio-fluid-03.jpg", description: "A checked backdrop and a neutral armchair give this set a softer feel for portraits and lifestyle photography." },
-  { name: "Look 04", mood: "Warm wood backdrop", photo: "studio-fluid-04.jpg", description: "Wood tones and warm lighting give this look a relaxed setting for conversations, portraits and product shoots." },
-  { name: "Look 05", mood: "Green backdrop", photo: "studio-fluid-05.jpg", description: "A soft green wall with colourful styling creates a fresh background for product shoots, reels and portraits." },
-  { name: "Custom look", mood: "Slide them, stack them, shoot them.", photo: "studio-fluid-06.jpg", description: "Arrange the rolling dividers and pair them with studio furniture and props to suit your shoot." },
-];
-
-const podRoomSections = [
-  {
-    id: "pod-room-ideal-for",
-    title: "Ideal for",
-    items: [
-      "Video Podcasts", "Interviews & Talk Shows", "Founder & Leadership Videos", "Personal Branding Content",
-      "Talking Head Videos", "UGC & Meta Ads", "Educational & Explainer Videos", "Customer Testimonials",
-    ],
-  },
-  {
-    id: "pod-room-amenities",
-    title: "Inside the Pod Room",
-    items: [
-      "Air conditioning", "Acoustically treated interiors", "High-speed Wi-Fi",
-      "Multiple modular backdrops", "Premium furniture and curated props",
-      "Flexible seating arrangements", "TV screen for brand integration", "Meeting and office-style desk setup",
-      "Power backup",
-    ],
-  },
-  {
-    id: "pod-room-production",
-    title: "Production Support Available",
-    items: [
-      "Studio lighting", "Multi-camera setups", "Professional cameras and lenses", "Professional podcast microphones",
-      "Teleprompter", "Trained videographers", "Podcast host", "Video editing and post-production",
-    ],
-    note: "Production equipment and services are available at an additional cost, unless included in your package.",
-  },
-];
-
-function PodRoomFeatureGroup(props: { section: (typeof podRoomSections)[number] }) {
+function PodRoomFeatureGroup(props: { id: string; section: { title: string; items: readonly string[]; note?: string } }) {
   const [expanded, setExpanded] = createSignal(false);
-  const { id, title, items, note } = props.section;
+  const { title, items, note } = props.section;
 
   return (
     <section class="pod-room-feature">
       <h3>
-        <button type="button" aria-controls={id} aria-expanded={expanded() ? "true" : "false"}
+        <button type="button" aria-controls={props.id} aria-expanded={expanded() ? "true" : "false"}
           onClick={() => setExpanded(!expanded())}>{title}</button>
       </h3>
       <ul class="pod-room-pills">{items.slice(0, 3).map((item) => <li>{item}</li>)}</ul>
-      <div class="pod-room-feature-extra" id={id} hidden={!expanded()}>
+      <div class="pod-room-feature-extra" id={props.id} hidden={!expanded()}>
         <ul class="pod-room-pills">{items.slice(3).map((item) => <li>{item}</li>)}</ul>
         <Show when={note}><p>{note}</p></Show>
       </div>
@@ -436,17 +377,17 @@ function PodRoomFeatureGroup(props: { section: (typeof podRoomSections)[number] 
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
 
-function IdealFor(props: { slug: string }) {
+function IdealFor(props: { items: readonly string[] }) {
   return (
     <div class="ideal-for">
       <h2>Ideal for</h2>
-      <ul>{uses[props.slug].map((label) => <li>{label}</li>)}</ul>
+      <ul>{props.items.map((label) => <li>{label}</li>)}</ul>
     </div>
   );
 }
 
-function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof roomDetails)[string] }) {
-  const slides = [props.space.photo, ...props.details.gallery];
+function RoomGallery(props: { space: { title: string; photo: string; gallery?: readonly string[] } }) {
+  const slides = [props.space.photo, ...(props.space.gallery ?? [])];
   const [selected, setSelected] = createSignal(0);
   const active = () => slides[selected()];
   const next = () => slides[(selected() + 1) % slides.length];
@@ -501,7 +442,8 @@ function RoomGallery(props: { space: (typeof spaces)[number]; details: (typeof r
   );
 }
 
-function FluidCanvas(props: { eyebrow: string }) {
+function FluidCanvas(props: { eyebrow: string; space: (typeof spaces)[2] }) {
+  const { title, description, tagline, idealFor, looks } = props.space;
   const [selected, setSelected] = createSignal(0);
   const look = () => looks[selected()];
   const counter = () => twoDigits(selected() + 1);
@@ -510,10 +452,10 @@ function FluidCanvas(props: { eyebrow: string }) {
       <div class="fluid-lead">
         <div>
           <Heading
-            eyebrow={props.eyebrow} first="Fluid Canvas"
-            subtitle={<>One space, six different moods.<br />Slide them, stack them, shoot them.</>}
+            eyebrow={props.eyebrow} first={title}
+            subtitle={<>{description}<br />{tagline}</>}
           />
-          <IdealFor slug="fluid-canvas" />
+          <IdealFor items={idealFor} />
         </div>
         <figure class="fluid-image" id="fluid-image">
           <img src={asset(look().photo)} alt={look().name} />
@@ -544,7 +486,7 @@ function FluidCanvas(props: { eyebrow: string }) {
           <p class="details-copy">{look().description}</p>
         </div>
         <div>
-          <div class="fluid-mobile-ideal"><IdealFor slug="fluid-canvas" /></div>
+          <div class="fluid-mobile-ideal"><IdealFor items={idealFor} /></div>
           <h2 class="eyebrow fluid-spec-label">Space details</h2>
           <div class="fluid-specs">
             <details><summary>Backdrop details</summary><p>Modular backdrops · Slide · Stack · Shoot</p></details>
@@ -559,33 +501,36 @@ function FluidCanvas(props: { eyebrow: string }) {
 export function SpacePage(props: { index: number }) {
   const space = spaces[props.index];
   const eyebrow = `Space ${twoDigits(props.index + 1)} / 04`;
-  if (space.slug === "fluid-canvas") return <FluidCanvas eyebrow={eyebrow} />;
+  if (space.slug === "fluid-canvas") return <FluidCanvas eyebrow={eyebrow} space={space} />;
 
-  const details = roomDetails[space.slug];
-  const isPodRoom = space.slug === "pod-room";
+  const podRoom = space.slug === "pod-room" ? space : undefined;
   return (
-    <Page theme={isPodRoom ? "space-page pod-room-page" : "space-page"} space>
+    <Page theme={podRoom ? "space-page pod-room-page" : "space-page"} space>
       <Heading eyebrow={eyebrow} first={space.title} subtitle={space.description} />
-      <RoomGallery space={space} details={details} />
+      <RoomGallery space={space} />
       <section class="room-details">
-        <div><p class="eyebrow">About this space</p><h2>{details.about}</h2></div>
+        <div><p class="eyebrow">About this space</p><h2>{space.about}</h2></div>
         <div>
-          <div class="details-copy">{details.description.map((paragraph) => <p>{paragraph}</p>)}</div>
-          <Show when={isPodRoom} fallback={<IdealFor slug={space.slug} />}>
-            <div class="pod-room-features">
-              <For each={podRoomSections}>{(section) => <PodRoomFeatureGroup section={section} />}</For>
-            </div>
-            <section class="pod-room-specifications">
-              <h3 class="eyebrow">Space Specifications</h3>
-              <dl class="room-specs">
-                <div><dt>Dimensions</dt><dd>17 ft × 12 ft</dd></div>
-                <div><dt>Area</dt><dd>204 sq. ft.</dd></div>
-                <div>
-                  <dt>Team Capacity</dt>
-                  <dd>6–7 people <small>Subject to setup confirmation</small></dd>
+          <div class="details-copy">{space.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+          <Show when={podRoom} keyed fallback={<IdealFor items={"idealFor" in space ? space.idealFor : []} />}>
+            {({ features, specifications }) => (
+              <>
+                <div class="pod-room-features">
+                  <For each={features}>{(section, index) => <PodRoomFeatureGroup id={`pod-room-feature-${index()}`} section={section} />}</For>
                 </div>
-              </dl>
-            </section>
+                <section class="pod-room-specifications">
+                  <h3 class="eyebrow">Space Specifications</h3>
+                  <dl class="room-specs">
+                    <div><dt>Dimensions</dt><dd>{specifications.dimensions}</dd></div>
+                    <div><dt>Area</dt><dd>{specifications.area}</dd></div>
+                    <div>
+                      <dt>Team Capacity</dt>
+                      <dd>{specifications.capacity} <small>{specifications.capacityNote}</small></dd>
+                    </div>
+                  </dl>
+                </section>
+              </>
+            )}
           </Show>
         </div>
       </section>

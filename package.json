@@ -7,8 +7,9 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "admin:password": "node server/admin-password.mjs",
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/render-site.tsx --outDir .ssr && node server/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "tsc --noEmit"
   },

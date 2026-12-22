@@ -1,0 +1,156 @@
+{
+  "podRoom": {
+    "title": "Pod Room",
+    "description": "An acoustically treated video podcast studio in HSR Layout, Bengaluru.",
+    "summary": "An acoustically treated podcast studio with modular backdrops, flexible seating, and curated props for podcasts and interviews.",
+    "photo": "/figma/studio-pod-01.jpg",
+    "about": "Conversations, brought into focus.",
+    "paragraphs": [
+      "Some conversations deserve a better setting.",
+      "Step into our design-led, acoustically treated podcast studio, featuring multiple backdrops, premium furniture, curated props and flexible seating arrangements.",
+      "Whether you're recording your first podcast, interviewing an industry leader or building your personal brand, there's a setup for every kind of conversation.",
+      "Bring your own crew or let our production team take care of the cameras, lighting and sound."
+    ],
+    "gallery": [
+      "/figma/studio-pod-02.jpg",
+      "/figma/studio-pod-03.jpg"
+    ],
+    "features": [
+      {
+        "title": "Ideal for",
+        "items": [
+          "Video Podcasts",
+          "Interviews & Talk Shows",
+          "Founder & Leadership Videos",
+          "Personal Branding Content",
+          "Talking Head Videos",
+          "UGC & Meta Ads",
+          "Educational & Explainer Videos",
+          "Customer Testimonials"
+        ]
+      },
+      {
+        "title": "Inside the Pod Room",
+        "items": [
+          "Air conditioning",
+          "Acoustically treated interiors",
+          "High-speed Wi-Fi",
+          "Multiple modular backdrops",
+          "Premium furniture and curated props",
+          "Flexible seating arrangements",
+          "TV screen for brand integration",
+          "Meeting and office-style desk setup",
+          "Power backup"
+        ]
+      },
+      {
+        "title": "Production Support Available",
+        "items": [
+          "Studio lighting",
+          "Multi-camera setups",
+          "Professional cameras and lenses",
+          "Professional podcast microphones",
+          "Teleprompter",
+          "Trained videographers",
+          "Podcast host",
+          "Video editing and post-production"
+        ],
+        "note": "Production equipment and services are available at an additional cost, unless included in your package."
+      }
+    ],
+    "specifications": {
+      "dimensions": "17 ft × 12 ft",
+      "area": "204 sq. ft.",
+      "capacity": "6–7 people",
+      "capacityNote": "Subject to setup confirmation"
+    }
+  },
+  "shootLounge": {
+    "title": "Shoot Lounge",
+    "description": "Design-led open photo & video shoot area",
+    "summary": "An open photo and video space with terracotta walls and built-in seating for lookbooks, brand shoots, and workshops.",
+    "photo": "/figma/studio-lounge-01.jpg",
+    "about": "A design-led open photo & video shoot area.",
+    "paragraphs": [
+      "The open floor, terracotta walls and built-in seating give you different angles for lookbooks, brand photography and video shoots."
+    ],
+    "gallery": [
+      "/figma/studio-lounge-02.jpg",
+      "/figma/studio-lounge-03.jpg",
+      "/figma/studio-lounge-04.jpg",
+      "/figma/studio-lounge-05.jpg",
+      "/figma/studio-lounge-06.jpg",
+      "/figma/studio-lounge-07.jpg"
+    ],
+    "idealFor": [
+      "Photo & video shoots",
+      "Lookbooks",
+      "Workshops"
+    ]
+  },
+  "fluidCanvas": {
+    "title": "Fluid Canvas",
+    "description": "One space, six different moods.",
+    "summary": "Rolling modular backdrops, from rich burgundy to classic blue, can be arranged for product shoots, reels, and styled portraits.",
+    "photo": "/figma/studio-fluid-02.jpg",
+    "idealFor": [
+      "Modular backdrops",
+      "Slide · Stack · Shoot"
+    ],
+    "tagline": "Slide them, stack them, shoot them.",
+    "looks": [
+      {
+        "name": "The Muse",
+        "mood": "Bold. Moody. Dramatic.",
+        "description": "A deep burgundy backdrop pairs with tropical foliage and warm lighting for expressive portraits and brand films.",
+        "photo": "/figma/studio-fluid-01.jpg"
+      },
+      {
+        "name": "The Blue Edit",
+        "mood": "Cool. Classic. Confident.",
+        "description": "Blue panelling, rich upholstery and a sculptural lamp make a polished setting for interviews and personal branding.",
+        "photo": "/figma/studio-fluid-02.jpg"
+      },
+      {
+        "name": "Look 03",
+        "mood": "Checked backdrop",
+        "description": "A checked backdrop and a neutral armchair give this set a softer feel for portraits and lifestyle photography.",
+        "photo": "/figma/studio-fluid-03.jpg"
+      },
+      {
+        "name": "Look 04",
+        "mood": "Warm wood backdrop",
+        "description": "Wood tones and warm lighting give this look a relaxed setting for conversations, portraits and product shoots.",
+        "photo": "/figma/studio-fluid-04.jpg"
+      },
+      {
+        "name": "Look 05",
+        "mood": "Green backdrop",
+        "description": "A soft green wall with colourful styling creates a fresh background for product shoots, reels and portraits.",
+        "photo": "/figma/studio-fluid-05.jpg"
+      },
+      {
+        "name": "Custom look",
+        "mood": "Slide them, stack them, shoot them.",
+        "description": "Arrange the rolling dividers and pair them with studio furniture and props to suit your shoot.",
+        "photo": "/figma/studio-fluid-06.jpg"
+      }
+    ]
+  },
+  "prepRoom": {
+    "title": "The Prep Room",
+    "description": "Makeup, styling & changing room",
+    "summary": "A dedicated makeup, styling, and changing room with an illuminated vanity mirror for getting ready between takes.",
+    "photo": "/figma/studio-prep-01.jpg",
+    "about": "Makeup, styling & changing room.",
+    "paragraphs": [
+      "Use the illuminated vanity for makeup and styling, with a dedicated changing area for outfit changes between takes."
+    ],
+    "gallery": [],
+    "idealFor": [
+      "Makeup",
+      "Styling",
+      "Changing"
+    ]
+  }
+}

@@ -1,9 +1,6 @@
-import { render } from "@solidjs/web";
-import { FloatingWhatsApp, Home } from "./home";
-import { spaces } from "./home-content";
-import {
-  ContactPage, FaqsPage, MissingPage, PortfolioPage, ServicesPage, SpacePage, StudioPolicyPage, TestimonialsPage,
-} from "./pages";
+import { hydrate, render } from "@solidjs/web";
+import { adminPage, missingPage, publicPages } from "./search";
+import { Site } from "./site";
 import "./style.css";
 
 if (import.meta.env.DEV) {
@@ -21,28 +18,12 @@ if (!root) {
 }
 
 const path = window.location.pathname.replace(/\/+$/, "") || "/";
-const pages = {
-  "/": Home,
-  "/services": ServicesPage,
-  "/faqs": FaqsPage,
-  "/contact": ContactPage,
-  "/portfolio": PortfolioPage,
-  "/testimonials": TestimonialsPage,
-  "/studio-policy": StudioPolicyPage,
-} as const;
-const titles: Record<string, string> = {
-  "/services": "Services", "/faqs": "FAQs", "/contact": "Contact",
-  "/portfolio": "Shot Here", "/testimonials": "Studio Love", "/studio-policy": "Studio Policy",
-};
-const spaceIndex = spaces.findIndex((space) => path === `/spaces/${space.slug}`);
-const Page = Object.hasOwn(pages, path) ? pages[path as keyof typeof pages] : MissingPage;
-const title = spaceIndex >= 0 ? spaces[spaceIndex].title : titles[path];
-
-if (title) document.title = `${title} | NKB Shot Fifty`;
-
-render(() => (
-  <>
-    {spaceIndex >= 0 ? <SpacePage index={spaceIndex} /> : <Page />}
-    <FloatingWhatsApp />
-  </>
-), root);
+if (path === "/admin") {
+  document.title = adminPage.title;
+  void import("./cms/admin").then(({ Admin }) => render(() => <Admin />, root));
+} else {
+  import.meta.hot?.on("nkb:content-updated", () => window.location.reload());
+  document.title = (publicPages[path] ?? missingPage).title;
+  if (root.hasAttribute("data-prerendered")) hydrate(() => <Site path={path} />, root);
+  else render(() => <Site path={path} />, root);
+}
