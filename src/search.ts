@@ -1,5 +1,6 @@
 import portfolio from "../content/portfolio.json";
 import testimonials from "../content/testimonials.json";
+import { faqCategories } from "./faq-content";
 import { addressLines, asset, email, phone, spaces, studioMap } from "./home-content";
 
 export type PageMetadata = { title: string; description: string; image: string; indexable: boolean };
@@ -55,4 +56,33 @@ export function studioSchema(origin: string) {
       },
     ],
   };
+}
+
+const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]!);
+
+// Google reads FAQ answers as limited HTML, so paragraphs and bullet lists keep their shape.
+export function faqSchema(origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${origin}/faqs#faq`,
+    url: `${origin}/faqs`,
+    name: publicPages["/faqs"].title,
+    mainEntity: faqCategories.flatMap((category) => category.items.map((item) => ({
+      "@type": "Question",
+      name: item.title,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer.map((block) => typeof block === "string"
+          ? `<p>${escapeHtml(block)}</p>`
+          : `<ul>${block.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>`).join(""),
+      },
+    }))),
+  };
+}
+
+export function pageSchema(path: string, origin: string) {
+  if (path === "/") return studioSchema(origin);
+  if (path === "/faqs") return faqSchema(origin);
+  return undefined;
 }

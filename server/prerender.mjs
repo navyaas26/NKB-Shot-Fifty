@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { adminPage, hydrationScript, missingPage, publicPages, renderSite, studioSchema } from "../.ssr/render-site.js";
+import { adminPage, hydrationScript, missingPage, pageSchema, publicPages, renderSite } from "../.ssr/render-site.js";
 
 const siteUrl = new URL(process.env.VITE_SITE_URL || "https://nkb-shot-fifty.vercel.app");
 if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password) {
@@ -30,7 +30,8 @@ async function writePage(path, metadata, { render = true, canonical = true } = {
       meta("twitter:description", metadata.description), meta("twitter:image", image));
   }
   if (!metadata.indexable) head.push(meta("robots", path === "/admin" ? "noindex, nofollow" : "noindex, follow"));
-  if (path === "/") head.push(`<script type="application/ld+json">${JSON.stringify(studioSchema(origin)).replace(/</g, "\\u003c")}</script>`);
+  const schema = pageSchema(path, origin);
+  if (schema) head.push(`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`);
   if (render) head.push(hydrationScript);
 
   const html = template.replace(/<title>[^<]*<\/title>/, () => head.join("\n    "))
