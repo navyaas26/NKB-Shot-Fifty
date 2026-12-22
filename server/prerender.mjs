@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { adminPage, hydrationScript, missingPage, pageSchema, publicPages, renderSite } from "../.ssr/render-site.js";
 
-const siteUrl = new URL(process.env.VITE_SITE_URL || "https://nkb-shot-fifty.vercel.app");
+const siteUrl = new URL(process.env.VITE_SITE_URL || "https://www.nkbshotfifty.com");
 if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password) {
   throw new Error("VITE_SITE_URL must be the site's HTTPS origin.");
 }

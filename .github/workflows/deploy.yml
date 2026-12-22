@@ -1,0 +1,48 @@
+name: Deploy to droplet
+
+# Every push to main, including CMS saves, builds the site here and uploads it to the droplet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-droplet
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Skipped until the droplet's address is saved as the DROPLET_HOST repository variable.
+    if: vars.DROPLET_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Upload to droplet
+        env:
+          HOST: ${{ vars.DROPLET_HOST }}
+          SSH_KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DROPLET_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key
+          ssh_cmd="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes"
+          # Images and scripts go up before the pages that reference them.
+          rsync -az -e "$ssh_cmd" --exclude '*.html' dist/ "deploy@$HOST:/var/www/nkb/site/"
+          rsync -az -e "$ssh_cmd" --delete --delay-updates dist/ "deploy@$HOST:/var/www/nkb/site/"
+          rsync -az -e "$ssh_cmd" --delete --relative server/ cms/ "deploy@$HOST:/opt/nkb-admin/"
+          $ssh_cmd "deploy@$HOST" sudo systemctl restart nkb-admin

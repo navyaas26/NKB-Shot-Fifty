@@ -21,6 +21,6 @@ Keep these values in Vercel environment variables. The generated password and cr
 
 ## Search visibility
 
-Each build renders the public pages to HTML and generates `robots.txt` and `sitemap.xml`. Set `VITE_SITE_URL` in Vercel when switching to a custom domain so canonical links and the sitemap use that domain. The current default is `https://nkb-shot-fifty.vercel.app`.
+Each build renders the public pages to HTML and generates `robots.txt` and `sitemap.xml`. Canonical links, social previews and the sitemap use `https://www.nkbshotfifty.com`. Set `VITE_SITE_URL` to an HTTPS origin to build for a different address.
 
 Shot Here and Studio Love are kept out of the sitemap and marked `noindex` while their sample content notices are enabled. After replacing the sample entries, turn off the notices to include those pages in the next build’s sitemap.
