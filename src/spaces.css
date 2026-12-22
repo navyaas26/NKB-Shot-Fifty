@@ -179,11 +179,12 @@
 .fluid-lead .page-subtitle { margin-top: 18px; }
 .fluid-spec-label::before { content: none; }
 .fluid-lead .ideal-for { margin-top: 46px; padding-top: 25px; border-top: 1px solid var(--page-rule); }
+.fluid-image { justify-self: end; width: min(100%, 540px); }
 .fluid-image-stack { display: grid; overflow: hidden; border-radius: clamp(22px, 2vw, 29px); background: #e4dbd1; }
 .fluid-image-stack img {
   grid-area: 1 / 1;
   width: 100%;
-  aspect-ratio: 690 / 700;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   opacity: 0;
   scale: 1.02;
@@ -207,7 +208,7 @@
 }
 .fluid-thumbnail[aria-pressed="true"] { outline: 2px solid var(--clay); outline-offset: 3px; }
 .fluid-thumbnail:focus-visible { outline: 2px solid #1e2e1d; outline-offset: 5px; }
-.fluid-thumbnail img { width: 100%; aspect-ratio: 190 / 150; object-fit: cover; border-radius: 10px; transition: opacity 200ms ease; }
+.fluid-thumbnail img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; transition: opacity 200ms ease; }
 .fluid-thumbnail:not([aria-pressed="true"]):hover img { opacity: .85; }
 .fluid-thumbnail strong {
   font-size: 13px;
@@ -225,7 +226,7 @@
   .space-page .page-heading { padding-top: 5px; }
   .space-page .page-heading h1, .fluid-lead h1 { font-size: clamp(33px, 10.9vw, 63px); line-height: 1.05; }
   .space-page .page-subtitle, .fluid-page .page-subtitle { margin-top: 11px; font-size: 15px; }
-  .room-gallery { --gallery-h: min(320px, 82vw); margin-top: 22px; }
+  .room-gallery { --gallery-h: min(270px, 70vw); margin-top: 22px; }
   /* One shared height on phones: portraits stay whole, wide shots are trimmed slightly at the sides. */
   .room-slide { width: min(calc(var(--gallery-h) * var(--ratio)), calc(100vw - 2 * var(--gutter) - 32px)); }
   .room-slide img { height: var(--gallery-h); aspect-ratio: auto; }
@@ -257,7 +258,8 @@
   .fluid-page .page-wrap { width: calc(100% - 2 * var(--gutter)); }
   .fluid-lead { grid-template-columns: 1fr; gap: 24px; padding-top: 5px; }
   .fluid-lead .ideal-for, .fluid-details .fluid-spec-label, .fluid-selector-title > p { display: none; }
-  .fluid-image-stack img { aspect-ratio: 350 / 400; }
+  .fluid-image { justify-self: stretch; width: 100%; }
+  .fluid-image-stack img { aspect-ratio: 4 / 5; }
   .fluid-selector { margin-top: 30px; padding-top: 0; border-top: 0; }
   .fluid-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
   .fluid-details { margin-top: 52px; padding-top: 0; border-top: 0; }

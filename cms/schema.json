@@ -11,9 +11,14 @@
         "fields": [
           {
             "name": "photo",
-            "label": "Photo",
+            "label": "Desktop photo (landscape)",
             "type": "image",
             "required": true
+          },
+          {
+            "name": "mobilePhoto",
+            "label": "Phone photo (portrait, same scene)",
+            "type": "image"
           },
           {
             "name": "alt",

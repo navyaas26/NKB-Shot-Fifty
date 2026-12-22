@@ -2,23 +2,23 @@
   "heroPhotos": [
     {
       "photo": "/figma/studio-pod-01.webp",
-      "alt": "Pod Room with two armchairs and studio lights"
+      "mobilePhoto": "/figma/studio-pod-03.webp",
+      "alt": "Pod Room with armchairs, microphones and studio lights"
     },
     {
       "photo": "/figma/studio-lounge-01.webp",
-      "alt": "Shoot Lounge with terracotta walls, seating, and green doors"
+      "mobilePhoto": "/figma/studio-lounge-02.webp",
+      "alt": "Shoot Lounge with terracotta walls and built-in green seating"
     },
     {
-      "photo": "/figma/studio-fluid-blue-edit.webp",
-      "alt": "Blue Fluid Canvas backdrop with an armchair and sculptural lamp"
+      "photo": "/figma/studio-lounge-04.webp",
+      "mobilePhoto": "/figma/studio-lounge-05.webp",
+      "alt": "Terracotta jaali screen beside arched green doors in the Shoot Lounge"
     },
     {
-      "photo": "/figma/studio-prep-01.webp",
-      "alt": "The Prep Room with a lighted vanity and styling area"
-    },
-    {
-      "photo": "/figma/studio-fluid-muse.webp",
-      "alt": "Burgundy Fluid Canvas backdrop with a lounge chair and tropical greenery"
+      "photo": "/figma/studio-lounge-07.webp",
+      "mobilePhoto": "/figma/studio-lounge-08.webp",
+      "alt": "Open Shoot Lounge floor with a rug and styled steps"
     }
   ],
   "about": {

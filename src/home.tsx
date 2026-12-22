@@ -46,9 +46,17 @@ function Hero() {
       <section class="hero-gallery" aria-label="Studio photo carousel">
         <h1 class="sr-only">NKB Shot Fifty</h1>
         <For each={heroPhotos}>
-          {(image, index) => <img class={["hero-photo", { "is-current": slide() === index() }]}
-            src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
-            loading={index() === 0 ? "eager" : "lazy"} fetchpriority={index() === 0 ? "high" : undefined} />}
+          {(image, index) => (
+            <picture class={["hero-photo", { "is-current": slide() === index() }]}
+              aria-hidden={slide() === index() ? undefined : "true"}>
+              {/* Phones get a portrait photo so the tall hero is not a narrow crop of a wide shot. */}
+              <Show when={"mobilePhoto" in image && image.mobilePhoto}>
+                {(photo) => <source media={mobile} srcset={asset(photo())} />}
+              </Show>
+              <img src={asset(image.photo)} alt={image.alt}
+                loading={index() === 0 ? "eager" : "lazy"} fetchpriority={index() === 0 ? "high" : undefined} />
+            </picture>
+          )}
         </For>
         <Show when={heroPhotos.length > 1}>
           <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
