@@ -49,7 +49,6 @@ function Hero() {
 
   return (
     <div class="hero" id="home">
-      <SiteHeader />
       <section class="hero-gallery" aria-label="Studio photo carousel"
         onTouchStart={(event) => {
           const touch = event.changedTouches.item(0);
@@ -274,6 +273,7 @@ export function Home() {
   return (
     <>
       <a class="skip-link" href="#main-content">Skip to content</a>
+      <SiteHeader />
       <Hero />
       <main id="main-content">
         <section class="intro band" aria-labelledby="about-title">

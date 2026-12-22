@@ -20,9 +20,11 @@
   --clay: #92593e;
   --peach: #e3b79b;
   --gutter: clamp(36px, 8.333vw, 120px);
+  --header-h: 72px;
 }
 
-html { scroll-behavior: smooth; }
+/* Anchor jumps land below the sticky header. */
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 
 /* A short cross-fade between pages (Chrome, Edge, Safari 18.2+) hides the moment the next page loads. */
 @view-transition { navigation: auto; }
@@ -44,7 +46,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .skip-link {
   position: fixed;
-  z-index: 5;
+  z-index: 30;
   top: 12px;
   left: 12px;
   padding: 12px 16px;
@@ -61,19 +63,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .hero {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
-  height: 100vh;
+  /* The header sits above the hero, so together they fill the first screen. */
+  height: calc(100vh - var(--header-h));
   /* Small-viewport height stays fixed while a phone's address bar hides and shows, so the page doesn't jump mid-scroll. */
-  height: 100svh;
+  height: calc(100svh - var(--header-h));
 }
-.site-header { background: #fff; color: var(--ink); }
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: #fff;
+  box-shadow: 0 1px 0 #2a1d1714;
+  color: var(--ink);
+}
 .site-header-inner {
   display: flex;
   align-items: center;
   gap: clamp(12px, 2vw, 28px);
   width: min(1450px, calc(100% - 2 * clamp(16px, 3vw, 48px)));
-  min-height: 72px;
+  min-height: var(--header-h);
   margin-inline: auto;
 }
 .site-brand { display: block; width: clamp(120px, 13vw, 195px); }
@@ -483,8 +493,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 700px) {
-  :root { --gutter: clamp(16px, 5.13vw, 32px); }
-  .site-header-inner { min-height: 58px; }
+  :root { --gutter: clamp(16px, 5.13vw, 32px); --header-h: 58px; }
   .site-nav { display: none; }
   .hero-photo { object-position: 42% center; }
   .hero-whatsapp { width: 44px; }
