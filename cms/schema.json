@@ -55,9 +55,19 @@
           },
           {
             "name": "description",
-            "label": "Main description",
+            "label": "Main description (before the location)",
             "type": "text",
             "required": true
+          },
+          {
+            "name": "location",
+            "label": "Highlighted location",
+            "type": "string"
+          },
+          {
+            "name": "afterLocation",
+            "label": "Text after the location",
+            "type": "string"
           },
           {
             "name": "closing",

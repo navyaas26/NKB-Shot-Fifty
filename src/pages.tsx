@@ -152,20 +152,16 @@ export function ContactPage() {
       <div class="contact-page-lead">
         <div class="contact-arch" aria-hidden="true">
           <img class="desktop-arch" src={asset("80c7f4f530088c14.svg")} alt="" />
-          <img class="mobile-arch" src={asset("9b66943a4cda4a6b.svg")} alt="" />
-          <img class="mobile-arch inner-arch" src={asset("4d3bdf113b480256.svg")} alt="" />
         </div>
         <Heading
           eyebrow="Contact" first="So, when are" second="you coming over?"
           subtitle={<>You’ve seen the spaces.<br />Now come experience them.</>}
         />
         <WhatsAppButton />
-        <p class="contact-note">Enquiries are handled on WhatsApp.</p>
-        <p class="contact-caption">A space to create, connect &amp; experience.</p>
       </div>
       <div class="contact-details">
         <section><h2>WhatsApp</h2><a href={whatsapp}>{phone}</a></section>
-        <section><h2>Studio</h2><p>NKB Shot Fifty</p><p>A Content Creation &amp; Podcast Studio</p><a class="contact-email" href={`mailto:${email}`}>{email}</a></section>
+        <section><h2>Studio</h2><p>NKB Shot Fifty</p><p>A Content Creation &amp; Podcast Studio in HSR Layout</p><a class="contact-email" href={`mailto:${email}`}>{email}</a></section>
         <section><h2>Address</h2><StudioAddress /></section>
       </div>
       <p class="contact-copyright"><a href="/studio-policy">Studio Policy</a> · © 2026 NKB Shot Fifty</p>
@@ -277,7 +273,7 @@ export function PortfolioPage() {
         <button class="outline-button" type="button" aria-controls="work-grid" onClick={() => setAll(true)}>Load more work</button>
       </Show>
       <footer class="portfolio-footer">
-        <div><a href="/">NKB Shot Fifty</a><p>A Content Creation &amp; Podcast Studio</p></div>
+        <div><a href="/">NKB Shot Fifty</a><p>A Content Creation &amp; Podcast Studio in HSR Layout</p></div>
         <a href="#page-top">Back to top</a>
       </footer>
     </Page>

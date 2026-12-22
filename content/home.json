@@ -24,7 +24,9 @@
   "about": {
     "opening": "Not your usual studio.",
     "studioName": "NKB Shot Fifty",
-    "description": "is a design-led content space in HSR Layout, Bengaluru, built for",
+    "description": "is a design-led content space in",
+    "location": "HSR Layout",
+    "afterLocation": ", Bengaluru, built for",
     "closing": "stories, shoots and everything in between"
   },
   "pillars": [

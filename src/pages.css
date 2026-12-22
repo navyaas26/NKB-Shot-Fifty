@@ -117,8 +117,6 @@
 .contact-page-lead .contact-arch { top: 30px; width: 36%; max-width: 464px; }
 .contact-page-lead .page-subtitle { margin-top: 34px; color: var(--ink); }
 .contact-page-lead .contact-button { justify-content: flex-start; margin-top: 60px; }
-.contact-note { margin-top: 16px; color: var(--ink); font-size: 14px; }
-.contact-caption { position: absolute; right: 0; bottom: 55px; max-width: 37%; color: var(--ink); }
 .contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; border-top: 1px solid var(--page-rule); }
 .contact-details section { padding-top: 34px; }
 .contact-details h2 { margin-bottom: 13px; color: var(--page-accent); font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
@@ -254,11 +252,8 @@
   .faq-category-links { display: none; }
   .faq-category-select { display: grid; gap: 6px; font-size: 14px; }
   .contact-page-lead { min-height: 0; padding-top: 6px; }
-  .contact-page-lead .contact-arch { top: -28px; width: 31%; }
   .contact-page-lead .page-subtitle { margin-top: 22px; }
   .contact-page-lead .contact-button { justify-content: center; margin-top: 28px; }
-  .contact-caption { display: none; }
-  .contact-note { text-align: center; font-size: 12px; }
   .contact-details { display: block; margin-top: 18px; }
   .contact-details section { padding-block: 16px; border-bottom: 1px solid var(--page-rule); }
   .contact-details h2 { margin-bottom: 5px; font-size: 11px; }

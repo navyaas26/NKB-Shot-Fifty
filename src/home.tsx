@@ -239,7 +239,7 @@ function Footer() {
         </a>
       </div>
       <div class="container">
-        <p class="footer-tagline">A Content Creation &amp; Podcast Studio</p>
+        <p class="footer-tagline">A Content Creation &amp; Podcast Studio in HSR Layout</p>
         <div class="footer-grid">
           <div>
             <h2>Contact</h2>
@@ -281,7 +281,10 @@ export function Home() {
             <div>
               <p class="eyebrow" id="about-title">About the studio</p>
               <p class="statement">
-                {about.opening} <em>{about.studioName}</em> {about.description} <em>{about.closing}</em>
+                {about.opening} <em>{about.studioName}</em> {about.description}
+                {about.location ? <> <em>{about.location}</em></> : null}
+                {about.afterLocation ? (/^[,.;:!?]/.test(about.afterLocation) ? "" : " ") + about.afterLocation : null}
+                {" "}<em>{about.closing}</em>
               </p>
             </div>
             <ul class="pillars">
@@ -309,7 +312,14 @@ export function Home() {
                   <a href={`/spaces/${space.slug}`}>
                     <img class="space-photo" src={asset(space.photo)} alt="" loading="lazy" />
                     <div class="space-description">
-                      <h3>{space.title}</h3>
+                      <h3>
+                        {space.title}
+                        <span class="space-arrow" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                          </svg>
+                        </span>
+                      </h3>
                       <p>{space.summary}</p>
                     </div>
                   </a>
@@ -351,8 +361,6 @@ export function Home() {
           <div class="container contact-layout">
             <div class="contact-arch" aria-hidden="true">
               <img class="desktop-arch" src={asset("80c7f4f530088c14.svg")} alt="" loading="lazy" />
-              <img class="mobile-arch" src={asset("9b66943a4cda4a6b.svg")} alt="" loading="lazy" />
-              <img class="mobile-arch inner-arch" src={asset("4d3bdf113b480256.svg")} alt="" loading="lazy" />
             </div>
             <p class="eyebrow">Let’s talk</p>
             <h2 id="contact-title">So, when are<br /><em>you coming over?</em></h2>
