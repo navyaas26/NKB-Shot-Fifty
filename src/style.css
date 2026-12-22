@@ -64,7 +64,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
   height: 100vh;
-  height: 100dvh;
+  /* Small-viewport height stays fixed while a phone's address bar hides and shows, so the page doesn't jump mid-scroll. */
+  height: 100svh;
 }
 .site-header { background: #fff; color: var(--ink); }
 .site-header-inner {
@@ -100,12 +101,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero-photo.is-current { opacity: 1; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
-.hero-gallery-next { position: absolute; inset: 0; }
-.hero-gallery-next:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: -5px;
-  box-shadow: inset 0 0 0 6px var(--forest);
+.hero-gallery { touch-action: pan-y; }
+.hero-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: clamp(44px, 3.6vw, 56px);
+  height: clamp(44px, 3.6vw, 56px);
+  place-items: center;
+  border-radius: 50%;
+  background: #f5f4f1d9;
+  box-shadow: 0 6px 20px #2a1d1726;
+  color: var(--ink);
+  font-size: clamp(20px, 1.6vw, 24px);
+  translate: 0 -50%;
+  transition: background 200ms ease, scale 200ms ease;
 }
+.hero-arrow:hover { background: var(--paper); scale: 1.06; }
+.hero-arrow-prev { left: clamp(14px, 2.8vw, 40px); }
+.hero-arrow-next { right: clamp(14px, 2.8vw, 40px); }
+.hero-arrow:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 .hero-whatsapp {
   position: fixed;
   z-index: 10;
@@ -572,5 +588,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   @view-transition { navigation: none; }
-  .hero-photo { transition: none; }
+  .hero-photo, .hero-arrow { transition: none; }
 }

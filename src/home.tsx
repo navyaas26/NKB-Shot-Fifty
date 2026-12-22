@@ -30,6 +30,12 @@ function Hero() {
   const [slide, setSlide] = createSignal(0);
   const [manual, setManual] = createSignal(false);
   const advance = () => setSlide((index) => (index + 1) % heroPhotos.length);
+  // Arrows and swipes take over from auto-rotation.
+  const move = (change: number) => {
+    setManual(true);
+    setSlide((index) => (index + change + heroPhotos.length) % heroPhotos.length);
+  };
+  let touchStart: { x: number; y: number } | undefined;
   if (heroPhotos.length > 1) {
     onSettled(() => {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,7 +49,20 @@ function Hero() {
   return (
     <div class="hero" id="home">
       <SiteHeader />
-      <section class="hero-gallery" aria-label="Studio photo carousel">
+      <section class="hero-gallery" aria-label="Studio photo carousel"
+        onTouchStart={(event) => {
+          const touch = event.changedTouches.item(0);
+          touchStart = touch ? { x: touch.clientX, y: touch.clientY } : undefined;
+        }}
+        onTouchCancel={() => { touchStart = undefined; }}
+        onTouchEnd={(event) => {
+          const touch = event.changedTouches.item(0);
+          if (touch && touchStart && heroPhotos.length > 1) {
+            const x = touch.clientX - touchStart.x;
+            if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(touch.clientY - touchStart.y)) move(x < 0 ? 1 : -1);
+          }
+          touchStart = undefined;
+        }}>
         <h1 class="sr-only">NKB Shot Fifty</h1>
         <For each={heroPhotos}>
           {(image, index) => (
@@ -59,9 +78,10 @@ function Hero() {
           )}
         </For>
         <Show when={heroPhotos.length > 1}>
-          <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
-            aria-description="Activating the photo stops automatic rotation."
-            onClick={() => { setManual(true); advance(); }} />
+          <button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous studio photo"
+            aria-description="Stops automatic rotation." onClick={() => move(-1)}>←</button>
+          <button class="hero-arrow hero-arrow-next" type="button" aria-label="Next studio photo"
+            aria-description="Stops automatic rotation." onClick={() => move(1)}>→</button>
           <p class="sr-only" role="status">
             {manual() ? `Photo ${slide() + 1} of ${heroPhotos.length}. ${heroPhotos[slide()].alt}` : ""}
           </p>
