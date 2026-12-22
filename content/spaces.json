@@ -3,7 +3,7 @@
     "title": "Pod Room",
     "description": "An acoustically treated video podcast studio in HSR Layout, Bengaluru.",
     "summary": "An acoustically treated podcast studio with modular backdrops, flexible seating, and curated props for podcasts and interviews.",
-    "photo": "/figma/studio-pod-01.jpg",
+    "photo": "/figma/studio-pod-01.webp",
     "about": "Conversations, brought into focus.",
     "paragraphs": [
       "Some conversations deserve a better setting.",
@@ -12,8 +12,18 @@
       "Bring your own crew or let our production team take care of the cameras, lighting and sound."
     ],
     "gallery": [
-      "/figma/studio-pod-02.jpg",
-      "/figma/studio-pod-03.jpg"
+      {
+        "photo": "/figma/studio-pod-01.webp",
+        "caption": "Lights on. Let's roll."
+      },
+      {
+        "photo": "/figma/studio-pod-02.webp",
+        "caption": "Your mic. Your moment."
+      },
+      {
+        "photo": "/figma/studio-pod-03.webp",
+        "caption": "Talk your talk."
+      }
     ],
     "features": [
       {
@@ -69,18 +79,46 @@
     "title": "Shoot Lounge",
     "description": "Design-led open photo & video shoot area",
     "summary": "An open photo and video space with terracotta walls and built-in seating for lookbooks, brand shoots, and workshops.",
-    "photo": "/figma/studio-lounge-01.jpg",
+    "photo": "/figma/studio-lounge-01.webp",
     "about": "A design-led open photo & video shoot area.",
     "paragraphs": [
       "The open floor, terracotta walls and built-in seating give you different angles for lookbooks, brand photography and video shoots."
     ],
     "gallery": [
-      "/figma/studio-lounge-02.jpg",
-      "/figma/studio-lounge-03.jpg",
-      "/figma/studio-lounge-04.jpg",
-      "/figma/studio-lounge-05.jpg",
-      "/figma/studio-lounge-06.jpg",
-      "/figma/studio-lounge-07.jpg"
+      {
+        "photo": "/figma/studio-lounge-01.webp",
+        "caption": "Fit check. Frame it."
+      },
+      {
+        "photo": "/figma/studio-lounge-02.webp",
+        "caption": "A whole mood."
+      },
+      {
+        "photo": "/figma/studio-lounge-03.webp",
+        "caption": "Sit. Create. Repeat."
+      },
+      {
+        "photo": "/figma/studio-lounge-04.webp",
+        "caption": "Reel it against this."
+      },
+      {
+        "photo": "/figma/studio-lounge-05.webp",
+        "caption": "Just add the fit."
+      },
+      {
+        "photo": "/figma/studio-lounge-06.webp",
+        "caption": "From shoots to workshops."
+      },
+      {
+        "photo": "/figma/studio-lounge-07.webp",
+        "caption": "Built for lookbooks."
+      },
+      {
+        "photo": "/figma/studio-lounge-08.webp"
+      },
+      {
+        "photo": "/figma/studio-lounge-09.webp"
+      }
     ],
     "idealFor": [
       "Photo & video shoots",
@@ -92,7 +130,7 @@
     "title": "Fluid Canvas",
     "description": "One space, six different moods.",
     "summary": "Rolling modular backdrops, from rich burgundy to classic blue, can be arranged for product shoots, reels, and styled portraits.",
-    "photo": "/figma/studio-fluid-02.jpg",
+    "photo": "/figma/studio-fluid-blue-edit.webp",
     "idealFor": [
       "Modular backdrops",
       "Slide · Stack · Shoot"
@@ -102,38 +140,32 @@
       {
         "name": "The Muse",
         "mood": "Bold. Moody. Dramatic.",
-        "description": "A deep burgundy backdrop pairs with tropical foliage and warm lighting for expressive portraits and brand films.",
-        "photo": "/figma/studio-fluid-01.jpg"
+        "photo": "/figma/studio-fluid-muse.webp"
       },
       {
         "name": "The Blue Edit",
         "mood": "Cool. Classic. Confident.",
-        "description": "Blue panelling, rich upholstery and a sculptural lamp make a polished setting for interviews and personal branding.",
-        "photo": "/figma/studio-fluid-02.jpg"
+        "photo": "/figma/studio-fluid-blue-edit.webp"
       },
       {
-        "name": "Look 03",
-        "mood": "Checked backdrop",
-        "description": "A checked backdrop and a neutral armchair give this set a softer feel for portraits and lifestyle photography.",
-        "photo": "/figma/studio-fluid-03.jpg"
+        "name": "The Vintage",
+        "mood": "Retro. Warm. Timeless.",
+        "photo": "/figma/studio-fluid-vintage.webp"
       },
       {
-        "name": "Look 04",
-        "mood": "Warm wood backdrop",
-        "description": "Wood tones and warm lighting give this look a relaxed setting for conversations, portraits and product shoots.",
-        "photo": "/figma/studio-fluid-04.jpg"
+        "name": "The Atelier",
+        "mood": "Natural. Textured. Elegant.",
+        "photo": "/figma/studio-fluid-atelier.webp"
       },
       {
-        "name": "Look 05",
-        "mood": "Green backdrop",
-        "description": "A soft green wall with colourful styling creates a fresh background for product shoots, reels and portraits.",
-        "photo": "/figma/studio-fluid-05.jpg"
+        "name": "The Sage",
+        "mood": "Calm. Minimal. Refined.",
+        "photo": "/figma/studio-fluid-sage.webp"
       },
       {
-        "name": "Custom look",
-        "mood": "Slide them, stack them, shoot them.",
-        "description": "Arrange the rolling dividers and pair them with studio furniture and props to suit your shoot.",
-        "photo": "/figma/studio-fluid-06.jpg"
+        "name": "Six Looks",
+        "mood": "Endless stories.",
+        "photo": "/figma/studio-fluid-six-looks.webp"
       }
     ]
   },
@@ -141,12 +173,17 @@
     "title": "The Prep Room",
     "description": "Makeup, styling & changing room",
     "summary": "A dedicated makeup, styling, and changing room with an illuminated vanity mirror for getting ready between takes.",
-    "photo": "/figma/studio-prep-01.jpg",
+    "photo": "/figma/studio-prep-01.webp",
     "about": "Makeup, styling & changing room.",
     "paragraphs": [
       "Use the illuminated vanity for makeup and styling, with a dedicated changing area for outfit changes between takes."
     ],
-    "gallery": [],
+    "gallery": [
+      {
+        "photo": "/figma/studio-prep-01.webp",
+        "caption": "Prep. Style. Shine."
+      }
+    ],
     "idealFor": [
       "Makeup",
       "Styling",

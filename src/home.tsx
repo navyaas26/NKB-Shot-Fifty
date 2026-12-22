@@ -1,6 +1,6 @@
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import {
-  about, addressLines, amenities, asset, email, heroPhotos, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
+  about, addressLines, amenities, asset, booking, email, heroPhotos, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
   type AccordionItem,
 } from "./home-content";
 import { NavLink, secondaryLinks, SiteHeader } from "./navigation";
@@ -48,7 +48,7 @@ function Hero() {
         <For each={heroPhotos}>
           {(image, index) => <img class={["hero-photo", { "is-current": slide() === index() }]}
             src={asset(image.photo)} alt={image.alt} aria-hidden={slide() === index() ? undefined : "true"}
-            loading={index() === 0 ? "eager" : "lazy"} />}
+            loading={index() === 0 ? "eager" : "lazy"} fetchpriority={index() === 0 ? "high" : undefined} />}
         </For>
         <Show when={heroPhotos.length > 1}>
           <button class="hero-gallery-next" type="button" aria-label="Next studio photo"
@@ -80,7 +80,7 @@ export function StudioAddress() {
 export function FloatingWhatsApp() {
   return (
     <a class="hero-whatsapp" href={whatsapp} aria-label="Enquire on WhatsApp">
-      <ResponsiveImage desktop="d08bc49ec418d5c6.png" mobile="b619d55cd214d0ba.png" alt="" eager />
+      <ResponsiveImage desktop="d08bc49ec418d5c6.webp" mobile="b619d55cd214d0ba.webp" alt="" eager />
     </a>
   );
 }
@@ -175,12 +175,34 @@ function Services() {
   );
 }
 
+function Booking() {
+  return (
+    <section class="booking band" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <p class="eyebrow">Booking</p>
+        <h2 id="booking-title">{booking.title} <em>{booking.highlight}</em></h2>
+        <p class="subtitle">{booking.subtitle}</p>
+        <ul class="booking-options">
+          {booking.options.map((option, index) => (
+            <li>
+              <span class="item-number">{number(index)}</span>
+              <h3>{option.title}</h3>
+              <ul>{option.lines.map((line) => <li>{line}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <a class="booking-enquiry" href={whatsapp}>Enquire on WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer class="footer">
       <div class="footer-logo-band">
         <a class="container" href="#home" aria-label="NKB Shot Fifty home">
-          <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty" loading="lazy" />
+          <img src={asset("nkb-logo.webp")} width="640" height="148" alt="NKB Shot Fifty" loading="lazy" />
         </a>
       </div>
       <div class="container">
@@ -278,6 +300,7 @@ export function Home() {
           </div>
         </section>
         <Services />
+        <Booking />
         <section class="faqs band" id="faqs" aria-labelledby="faqs-title">
           <div class="container split">
             <div class="section-heading">
@@ -302,7 +325,7 @@ export function Home() {
             <h2 id="contact-title">So, when are<br /><em>you coming over?</em></h2>
             <p class="contact-message">You’ve seen the spaces.<br />Now come experience them.</p>
             <a class="contact-button" href={whatsapp}>
-              <ResponsiveImage desktop="d08bc49ec418d5c6.png" mobile="66d55fe7d9622031.svg" alt="" />
+              <ResponsiveImage desktop="d08bc49ec418d5c6.webp" mobile="66d55fe7d9622031.svg" alt="" />
               Enquire on WhatsApp
               <ResponsiveImage
                 class="contact-arrow" desktop="92a204e3c5632f49.svg" mobile="94da35e27f92129b.svg" alt=""

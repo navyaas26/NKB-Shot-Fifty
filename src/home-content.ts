@@ -23,7 +23,7 @@ export const links = [
   { label: "Contact", target: "/contact" },
 ];
 
-export const { heroPhotos, about, pillars } = home;
+export const { heroPhotos, about, pillars, booking } = home;
 
 export const spaces = [
   { slug: "pod-room", ...spacesContent.podRoom },

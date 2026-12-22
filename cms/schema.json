@@ -101,6 +101,63 @@
             "summary": "{title}"
           }
         }
+      },
+      {
+        "name": "booking",
+        "label": "Booking options (Your Shoot. Your Way.)",
+        "type": "object",
+        "required": true,
+        "fields": [
+          {
+            "name": "title",
+            "label": "Heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "highlight",
+            "label": "Highlighted heading",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "subtitle",
+            "label": "Subtitle",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "options",
+            "label": "Ways to book",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "title",
+                "label": "Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "lines",
+                "label": "Lines",
+                "type": "string",
+                "required": true,
+                "list": {
+                  "min": 1
+                }
+              }
+            ],
+            "list": {
+              "min": 1,
+              "max": 4,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{title}"
+              }
+            }
+          }
+        ]
       }
     ]
   },
@@ -134,7 +191,7 @@
           },
           {
             "name": "photo",
-            "label": "Main photo",
+            "label": "Home page card photo",
             "type": "image",
             "required": true
           },
@@ -155,10 +212,28 @@
           },
           {
             "name": "gallery",
-            "label": "Additional gallery photos",
-            "type": "image",
-            "options": {
-              "multiple": true
+            "label": "Page gallery (in order)",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "photo",
+                "label": "Photo",
+                "type": "image",
+                "required": true
+              },
+              {
+                "name": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{caption}"
+              }
             }
           },
           {
@@ -255,7 +330,7 @@
           },
           {
             "name": "photo",
-            "label": "Main photo",
+            "label": "Home page card photo",
             "type": "image",
             "required": true
           },
@@ -276,10 +351,28 @@
           },
           {
             "name": "gallery",
-            "label": "Additional gallery photos",
-            "type": "image",
-            "options": {
-              "multiple": true
+            "label": "Page gallery (in order)",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "photo",
+                "label": "Photo",
+                "type": "image",
+                "required": true
+              },
+              {
+                "name": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{caption}"
+              }
             }
           },
           {
@@ -319,7 +412,7 @@
           },
           {
             "name": "photo",
-            "label": "Main photo",
+            "label": "Home page card photo",
             "type": "image",
             "required": true
           },
@@ -364,9 +457,8 @@
               },
               {
                 "name": "description",
-                "label": "Description",
-                "type": "text",
-                "required": true
+                "label": "Description (optional)",
+                "type": "text"
               }
             ],
             "list": {
@@ -406,7 +498,7 @@
           },
           {
             "name": "photo",
-            "label": "Main photo",
+            "label": "Home page card photo",
             "type": "image",
             "required": true
           },
@@ -427,10 +519,28 @@
           },
           {
             "name": "gallery",
-            "label": "Additional gallery photos",
-            "type": "image",
-            "options": {
-              "multiple": true
+            "label": "Page gallery (in order)",
+            "type": "object",
+            "required": true,
+            "fields": [
+              {
+                "name": "photo",
+                "label": "Photo",
+                "type": "image",
+                "required": true
+              },
+              {
+                "name": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ],
+            "list": {
+              "min": 1,
+              "collapsible": {
+                "collapsed": true,
+                "summary": "{caption}"
+              }
             }
           },
           {

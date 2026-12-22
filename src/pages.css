@@ -197,7 +197,7 @@
 .portfolio-footer p { margin-top: 8px; font-size: 14px; }
 .testimonials-page { --page-bg: #ece5d9; }
 .testimonials-page .editorial-note { border: 0; border-left: 1px solid var(--page-rule); }
-.video-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 50px; }
+.video-grid { position: relative; display: grid; scroll-behavior: smooth; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 50px; }
 .video-grid article h2 { margin-top: 13px; font-size: 19px; }
 .video-grid article p { font-size: 14px; }
 .video-preview {
@@ -286,4 +286,8 @@
   .written-reviews { margin-top: 38px; }
   .written-reviews > div { grid-template-columns: 1fr; gap: 13px; }
   .ideal-for { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-grid { scroll-behavior: auto; }
 }

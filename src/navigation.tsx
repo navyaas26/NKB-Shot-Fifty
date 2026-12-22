@@ -24,7 +24,7 @@ export function SiteHeader(props: { backTo?: "/" | "/#spaces" }) {
             aria-label={props.backTo === "/#spaces" ? "Back to spaces" : "Back to Home"}>←</a>
         )}
         <a class="site-brand" href="/">
-          <img src={asset("f1d3ae50d4dc66a8.png")} alt="NKB Shot Fifty home" />
+          <img src={asset("nkb-logo.webp")} width="640" height="148" alt="NKB Shot Fifty home" />
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           {links.map((link) => <NavLink link={link} />)}

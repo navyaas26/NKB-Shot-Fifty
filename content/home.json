@@ -1,23 +1,23 @@
 {
   "heroPhotos": [
     {
-      "photo": "/figma/studio-pod-01.jpg",
+      "photo": "/figma/studio-pod-01.webp",
       "alt": "Pod Room with two armchairs and studio lights"
     },
     {
-      "photo": "/figma/studio-lounge-01.jpg",
+      "photo": "/figma/studio-lounge-01.webp",
       "alt": "Shoot Lounge with terracotta walls, seating, and green doors"
     },
     {
-      "photo": "/figma/studio-fluid-02.jpg",
+      "photo": "/figma/studio-fluid-blue-edit.webp",
       "alt": "Blue Fluid Canvas backdrop with an armchair and sculptural lamp"
     },
     {
-      "photo": "/figma/studio-prep-01.jpg",
+      "photo": "/figma/studio-prep-01.webp",
       "alt": "The Prep Room with a lighted vanity and styling area"
     },
     {
-      "photo": "/figma/studio-fluid-01.jpg",
+      "photo": "/figma/studio-fluid-muse.webp",
       "alt": "Burgundy Fluid Canvas backdrop with a lounge chair and tropical greenery"
     }
   ],
@@ -31,20 +31,41 @@
     {
       "title": "Podcasts",
       "description": "Conversations, brought into focus",
-      "desktop": "/figma/32b260cfe424b847.png",
-      "mobile": "/figma/97c01e41a615c585.png"
+      "desktop": "/figma/32b260cfe424b847.webp",
+      "mobile": "/figma/97c01e41a615c585.webp"
     },
     {
       "title": "Photography",
       "description": "Fashion, editorial & product shoots, perfectly curated",
-      "desktop": "/figma/888d59cdfd055d22.png",
-      "mobile": "/figma/4585f542c393f013.png"
+      "desktop": "/figma/888d59cdfd055d22.webp",
+      "mobile": "/figma/4585f542c393f013.webp"
     },
     {
       "title": "Small Events",
       "description": "Workshops & intimate gatherings, intentionally designed",
-      "desktop": "/figma/f9d0979f87244ef2.png",
-      "mobile": "/figma/8ad3b25ad94edaa8.png"
+      "desktop": "/figma/f9d0979f87244ef2.webp",
+      "mobile": "/figma/8ad3b25ad94edaa8.webp"
     }
-  ]
+  ],
+  "booking": {
+    "title": "Your Shoot.",
+    "highlight": "Your Way.",
+    "subtitle": "One Creative Space. Two Ways to book.",
+    "options": [
+      {
+        "title": "Space Only",
+        "lines": [
+          "Bring your crew.",
+          "Bring your gear.",
+          "Make yourself at home."
+        ]
+      },
+      {
+        "title": "Space + Equipment",
+        "lines": [
+          "We've got the space, lights, cameras and sound covered."
+        ]
+      }
+    ]
+  }
 }

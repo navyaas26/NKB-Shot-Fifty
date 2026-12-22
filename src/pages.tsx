@@ -6,6 +6,7 @@ import { asset, email, phone, services, spaces, whatsapp } from "./home-content"
 import { faqCategories } from "./faq-content";
 import { SiteHeader } from "./navigation";
 import { policyClosing, policyIntro, policySections } from "./studio-policy";
+import imageSizes from "virtual:image-sizes";
 import "./pages.css";
 import "./spaces.css";
 
@@ -32,7 +33,7 @@ function Heading(props: { eyebrow: string; first: string; second?: string; subti
 function WhatsAppButton() {
   return (
     <a class="contact-button" href={whatsapp}>
-      <ResponsiveImage desktop="d08bc49ec418d5c6.png" mobile="66d55fe7d9622031.svg" alt="" />
+      <ResponsiveImage desktop="d08bc49ec418d5c6.webp" mobile="66d55fe7d9622031.svg" alt="" />
       Enquire on WhatsApp
       <ResponsiveImage
         class="contact-arrow" desktop="92a204e3c5632f49.svg" mobile="94da35e27f92129b.svg" alt=""
@@ -386,56 +387,69 @@ function IdealFor(props: { items: readonly string[] }) {
   );
 }
 
-function RoomGallery(props: { space: { title: string; photo: string; gallery?: readonly string[] } }) {
-  const slides = [props.space.photo, ...(props.space.gallery ?? [])];
+type GallerySlide = { photo: string; caption?: string };
+
+function RoomGallery(props: { title: string; slides: readonly GallerySlide[] }) {
+  const slides = props.slides;
   const [selected, setSelected] = createSignal(0);
-  const active = () => slides[selected()];
-  const next = () => slides[(selected() + 1) % slides.length];
-  const move = (change: number) => setSelected((index) => (index + change + slides.length) % slides.length);
-  let touchStart: { x: number; y: number } | undefined;
+  let track!: HTMLDivElement;
+  let frame = 0;
+  // While a button-driven glide is running, keep its target selected instead of the photos it passes.
+  let gliding = false;
+  let glideTimer = 0;
+  const endGlide = () => { gliding = false; window.clearTimeout(glideTimer); };
+  // The track scrolls smoothly (CSS scroll-behavior), so arrows, dots and swipes all glide between photos.
+  const goTo = (index: number) => {
+    const target = (index + slides.length) % slides.length;
+    const slide = track.children.item(target) as HTMLElement | null;
+    if (!slide) return;
+    gliding = true;
+    window.clearTimeout(glideTimer);
+    glideTimer = window.setTimeout(endGlide, 1000);
+    track.scrollTo({ left: slide.offsetLeft - (track.firstElementChild as HTMLElement).offsetLeft });
+    setSelected(target);
+  };
+  const syncSelected = () => {
+    cancelAnimationFrame(frame);
+    if (gliding) return;
+    frame = requestAnimationFrame(() => {
+      const start = (track.firstElementChild as HTMLElement).offsetLeft;
+      if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return setSelected(slides.length - 1);
+      const distances = Array.from(track.children, (slide) => Math.abs((slide as HTMLElement).offsetLeft - start - track.scrollLeft));
+      setSelected(distances.indexOf(Math.min(...distances)));
+    });
+  };
+  onCleanup(() => {
+    if (frame) cancelAnimationFrame(frame);
+    if (glideTimer) window.clearTimeout(glideTimer);
+  });
 
   return (
-    <section class="room-gallery" aria-label={`${props.space.title} photo gallery`}>
-      <div
-        class={["room-gallery-stage", { "single-photo": slides.length === 1 }]}
-        onTouchStart={(event) => {
-          const touch = event.changedTouches.item(0);
-          if (touch) touchStart = { x: touch.clientX, y: touch.clientY };
-        }}
-        onTouchCancel={() => { touchStart = undefined; }}
-        onTouchEnd={(event) => {
-          const touch = event.changedTouches.item(0);
-          if (touch && touchStart) {
-            const x = touch.clientX - touchStart.x;
-            const y = touch.clientY - touchStart.y;
-            if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) move(x < 0 ? 1 : -1);
-          }
-          touchStart = undefined;
-        }}
-      >
-        <figure class={["room-gallery-image", { "is-detail": selected() > 0 }]}>
-          <ResponsiveImage
-            desktop={active()} mobile={active()}
-            alt={`${props.space.title} view ${selected() + 1}`} eager
-          />
-        </figure>
-        <Show when={slides.length > 1}>
-          <button class={["room-gallery-peek", { "is-detail": selected() < slides.length - 1 }]} type="button" aria-label="Show next photo" onClick={() => move(1)}>
-            <ResponsiveImage desktop={next()} mobile={next()} alt="" eager />
-          </button>
-        </Show>
+    <section class="room-gallery" aria-label={`${props.title} photo gallery`}>
+      <div class={["room-track", { "single-photo": slides.length === 1 }]} ref={track} onScroll={syncSelected} onScrollEnd={endGlide}>
+        {slides.map((slide, index) => {
+          const [width, height] = imageSizes[slide.photo] ?? [3, 2];
+          return (
+            <figure class="room-slide" style={{ "--ratio": String(width / height) }}>
+              <img src={asset(slide.photo)} width={width} height={height}
+                alt={slide.caption ? `${props.title}: ${slide.caption}` : `${props.title} view ${index + 1}`}
+                loading={index < 2 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : undefined} />
+              <Show when={slide.caption}><figcaption>{slide.caption}</figcaption></Show>
+            </figure>
+          );
+        })}
       </div>
       <Show when={slides.length > 1}><div class="room-gallery-controls">
         <span class="gallery-count" aria-live="polite">{twoDigits(selected() + 1)} / {twoDigits(slides.length)}</span>
         <div class="gallery-progress" aria-label="Choose a photo">
           {slides.map((_, index) => (
             <button type="button" aria-label={`Photo ${index + 1}`}
-              aria-current={selected() === index ? "true" : undefined} onClick={() => setSelected(index)} />
+              aria-current={selected() === index ? "true" : undefined} onClick={() => goTo(index)} />
           ))}
         </div>
         <div class="gallery-arrows">
-          <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>←</button>
-          <button type="button" aria-label="Next photo" onClick={() => move(1)}>→</button>
+          <button type="button" aria-label="Previous photo" onClick={() => goTo(selected() - 1)}>←</button>
+          <button type="button" aria-label="Next photo" onClick={() => goTo(selected() + 1)}>→</button>
         </div>
       </div></Show>
     </section>
@@ -443,7 +457,8 @@ function RoomGallery(props: { space: { title: string; photo: string; gallery?: r
 }
 
 function FluidCanvas(props: { eyebrow: string; space: (typeof spaces)[2] }) {
-  const { title, description, tagline, idealFor, looks } = props.space;
+  const { title, description, tagline, idealFor } = props.space;
+  const looks: readonly { name: string; mood: string; photo: string; description?: string }[] = props.space.looks;
   const [selected, setSelected] = createSignal(0);
   const look = () => looks[selected()];
   const counter = () => twoDigits(selected() + 1);
@@ -458,7 +473,13 @@ function FluidCanvas(props: { eyebrow: string; space: (typeof spaces)[2] }) {
           <IdealFor items={idealFor} />
         </div>
         <figure class="fluid-image" id="fluid-image">
-          <img src={asset(look().photo)} alt={look().name} />
+          <div class="fluid-image-stack">
+            {looks.map((item, index) => (
+              <img class={{ "is-current": selected() === index }} src={asset(item.photo)}
+                alt={selected() === index ? item.name : ""} aria-hidden={selected() === index ? undefined : "true"}
+                loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : undefined} />
+            ))}
+          </div>
           <figcaption aria-live="polite"><strong>{look().name}</strong><span class="gallery-count">{counter()} / {twoDigits(looks.length)}</span></figcaption>
         </figure>
       </div>
@@ -475,7 +496,7 @@ function FluidCanvas(props: { eyebrow: string; space: (typeof spaces)[2] }) {
               aria-controls="fluid-image fluid-description" onClick={() => setSelected(index)}
             >
               <img src={asset(item.photo)} alt="" />
-              <strong>{twoDigits(index + 1)}</strong>
+              <strong>{item.name}</strong>
             </button>
           ))}
         </div>
@@ -483,7 +504,7 @@ function FluidCanvas(props: { eyebrow: string; space: (typeof spaces)[2] }) {
       <section class="fluid-details" id="fluid-description">
         <div>
           <p class="eyebrow">About this look</p><h2>{look().mood}</h2>
-          <p class="details-copy">{look().description}</p>
+          <Show when={look().description}><p class="details-copy">{look().description}</p></Show>
         </div>
         <div>
           <div class="fluid-mobile-ideal"><IdealFor items={idealFor} /></div>
@@ -507,7 +528,7 @@ export function SpacePage(props: { index: number }) {
   return (
     <Page theme={podRoom ? "space-page pod-room-page" : "space-page"} space>
       <Heading eyebrow={eyebrow} first={space.title} subtitle={space.description} />
-      <RoomGallery space={space} />
+      <RoomGallery title={space.title} slides={space.gallery} />
       <section class="room-details">
         <div><p class="eyebrow">About this space</p><h2>{space.about}</h2></div>
         <div>

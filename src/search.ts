@@ -1,10 +1,11 @@
 import portfolio from "../content/portfolio.json";
 import testimonials from "../content/testimonials.json";
-import { addressLines, asset, email, heroPhotos, phone, spaces, studioMap } from "./home-content";
+import { addressLines, asset, email, phone, spaces, studioMap } from "./home-content";
 
 export type PageMetadata = { title: string; description: string; image: string; indexable: boolean };
 const brand = "NKB Shot Fifty";
-const cover = asset(heroPhotos[0].photo);
+// A JPEG keeps link previews working in apps that do not show WebP.
+const cover = asset("og-cover.jpg");
 
 function page(title: string, description: string, image = cover, indexable = true): PageMetadata {
   return { title: `${title} | ${brand}`, description, image, indexable };
@@ -20,7 +21,7 @@ export const publicPages: Record<string, PageMetadata> = {
   "/studio-policy": page("Studio Policy & Terms of Use", "Read NKB Shot Fifty’s studio booking, payment, rental and usage policies before reserving a shoot in Bengaluru."),
   ...Object.fromEntries(spaces.map((space) => [
     `/spaces/${space.slug}`,
-    page(`${space.title} – ${space.slug === "pod-room" ? "Podcast Studio" : "Studio Space"} in Bengaluru`, space.summary, asset(space.photo)),
+    page(`${space.title} – ${space.slug === "pod-room" ? "Podcast Studio" : "Studio Space"} in Bengaluru`, space.summary),
   ])),
 };
 
