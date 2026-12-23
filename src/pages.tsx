@@ -1,3 +1,4 @@
+import { Icon } from "./icons";
 import { createMemo, createSignal, For, onCleanup, onSettled, Show, type Element } from "solid-js";
 import portfolio from "../content/portfolio.json";
 import testimonials from "../content/testimonials.json";
@@ -332,9 +333,9 @@ export function TestimonialsPage() {
       </div>
       <Show when={videos.length > 1}>
         <div class="carousel-controls" aria-label="Testimonial slides">
-          <button type="button" aria-label="Previous slide" onClick={() => goTo(slide() - 1)}>←</button>
+          <button type="button" aria-label="Previous slide" onClick={() => goTo(slide() - 1)}><Icon name="left" /></button>
           <span>{slide() + 1} / {videos.length}</span>
-          <button type="button" aria-label="Next slide" onClick={() => goTo(slide() + 1)}>→</button>
+          <button type="button" aria-label="Next slide" onClick={() => goTo(slide() + 1)}><Icon name="right" /></button>
         </div>
       </Show>
       <section class="written-reviews" aria-labelledby="reviews-title">
@@ -444,8 +445,8 @@ function RoomGallery(props: { title: string; slides: readonly GallerySlide[] }) 
           ))}
         </div>
         <div class="gallery-arrows">
-          <button type="button" aria-label="Previous photo" onClick={() => goTo(selected() - 1)}>←</button>
-          <button type="button" aria-label="Next photo" onClick={() => goTo(selected() + 1)}>→</button>
+          <button type="button" aria-label="Previous photo" onClick={() => goTo(selected() - 1)}><Icon name="left" /></button>
+          <button type="button" aria-label="Next photo" onClick={() => goTo(selected() + 1)}><Icon name="right" /></button>
         </div>
       </div></Show>
     </section>

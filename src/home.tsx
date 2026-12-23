@@ -1,3 +1,4 @@
+import { Icon } from "./icons";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import {
   about, addressLines, amenities, asset, booking, email, heroPhotos, phone, pillars, services, spaces, studioDirections, studioMap, whatsapp,
@@ -157,7 +158,7 @@ export function Accordion(props: {
                     <span class="accordion-number" aria-hidden="true">{number((props.start ?? 0) + index())}</span>
                   </Show>
                   <span class="accordion-label">{item.title}</span>
-                  <span class="accordion-icon" aria-hidden="true">{expanded() ? "−" : "+"}</span>
+                  <span class="accordion-icon"><Icon name={expanded() ? "minus" : "plus"} /></span>
                 </button>
               </h3>
               <div class="accordion-answer" id={panelId()} aria-labelledby={triggerId()} hidden={!expanded()}>
@@ -251,7 +252,7 @@ function Footer() {
           </div>
           <nav aria-label="Footer navigation">
             <h2>Navigation</h2>
-            <div class="footer-links">{secondaryLinks.map((link) => <NavLink link={link} />)}</div>
+            <div class="footer-links" style={{ "--footer-half": Math.ceil(secondaryLinks.length / 2) }}>{secondaryLinks.map((link) => <NavLink link={link} />)}</div>
           </nav>
           <div>
             <h2>Follow us</h2>
