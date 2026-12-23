@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 
 import home from "../content/home.json";
+import portfolio from "../content/portfolio.json";
+import testimonials from "../content/testimonials.json";
 import contact from "../content/site.json";
 import serviceContent from "../content/services.json";
 import spacesContent from "../content/spaces.json";
@@ -12,6 +14,12 @@ const mapAddress = encodeURIComponent(`NKB Shot Fifty, ${addressLines.join(", ")
 export const studioMap = `https://www.google.com/maps/search/?api=1&query=${mapAddress}`;
 export const studioDirections = `https://www.google.com/maps/dir/?api=1&destination=${mapAddress}`;
 
+// Pages the CMS has switched off are left out of the menu, the build and the sitemap.
+export const hiddenPaths = new Set<string>([
+  ...(portfolio.published ? [] : ["/portfolio"]),
+  ...(testimonials.published ? [] : ["/testimonials"]),
+]);
+
 export const links = [
   { label: "Home", target: "/" },
   { label: "Spaces", target: "/#spaces" },
@@ -21,7 +29,7 @@ export const links = [
   { label: "FAQs", target: "/faqs" },
   { label: "Studio Policy", target: "/studio-policy" },
   { label: "Contact", target: "/contact" },
-];
+].filter((link) => !hiddenPaths.has(link.target));
 
 export const { heroPhotos, about, pillars, booking } = home;
 

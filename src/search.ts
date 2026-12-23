@@ -1,7 +1,7 @@
 import portfolio from "../content/portfolio.json";
 import testimonials from "../content/testimonials.json";
 import { faqCategories } from "./faq-content";
-import { addressLines, asset, email, phone, spaces, studioMap } from "./home-content";
+import { addressLines, asset, email, hiddenPaths, phone, spaces, studioMap } from "./home-content";
 
 export type PageMetadata = { title: string; description: string; image: string; indexable: boolean };
 const brand = "NKB Shot Fifty";
@@ -12,7 +12,7 @@ function page(title: string, description: string, image = cover, indexable = tru
   return { title: `${title} | ${brand}`, description, image, indexable };
 }
 
-export const publicPages: Record<string, PageMetadata> = {
+const allPages: Record<string, PageMetadata> = {
   "/": page("Podcast & Content Studio in HSR Layout, Bengaluru", "NKB Shot Fifty is a content creation and podcast studio in HSR Layout, Bengaluru, for video podcasts, photoshoots, brand content and small events."),
   "/services": page("Podcast, Photo & Video Production Services", "Explore NKB Shot Fifty’s studio and production services in Bengaluru, including video podcasts, product photography, UGC ads and brand films."),
   "/faqs": page("Studio Rental & Booking FAQs", "Find answers about booking NKB Shot Fifty in HSR Layout, Bengaluru, including studio facilities, equipment, production support and rental policies."),
@@ -25,6 +25,8 @@ export const publicPages: Record<string, PageMetadata> = {
     page(`${space.title} – ${space.slug === "pod-room" ? "Podcast Studio" : "Studio Space"} in Bengaluru`, space.summary),
   ])),
 };
+
+export const publicPages = Object.fromEntries(Object.entries(allPages).filter(([path]) => !hiddenPaths.has(path)));
 
 export const adminPage = page("Studio CMS", "Sign in to the NKB Shot Fifty content editor.", cover, false);
 export const missingPage = page("Page Not Found", "This page on NKB Shot Fifty could not be found.", cover, false);

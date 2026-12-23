@@ -726,6 +726,11 @@
         "required": true
       },
       {
+        "name": "published",
+        "label": "Show this page on the website",
+        "type": "boolean"
+      },
+      {
         "name": "showPreviewNotice",
         "label": "Show sample content notice",
         "type": "boolean"
@@ -814,6 +819,11 @@
         "label": "Intro copy",
         "type": "text",
         "required": true
+      },
+      {
+        "name": "published",
+        "label": "Show this page on the website",
+        "type": "boolean"
       },
       {
         "name": "showPreviewNotice",
